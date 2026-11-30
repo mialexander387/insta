@@ -1,0 +1,25 @@
+# Видео, звук и рабочие файлы монтажа живут локально (D:\Инстаграм, CapCut), не в репозитории
+*.mov
+*.MOV
+*.mp4
+*.m4a
+*.wav
+*.mp3
+*.npy
+*.capcut
+*.draft
+
+# Локальные настройки Claude Code и секреты
+.claude/settings.local.json
+.env
+.env.*
+
+# Состояние окна Obsidian (меняется при каждом открытии)
+**/.obsidian/workspace*.json
+**/.obsidian/cache
+
+# Мусор Windows и Python
+Thumbs.db
+desktop.ini
+__pycache__/
+*.pyc

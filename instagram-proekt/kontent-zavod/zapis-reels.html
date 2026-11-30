@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Запись Reels</title>
+<style>
+:root{
+  --bg:#f2f2f6; --card:#fcfcfe; --card-2:#ececf1; --text:#111114; --muted:#6c6c74; --line:#e2e2e8;
+  --accent:#0a7cff; --accent-soft:#e3efff;
+  --green:#1a9e52; --green-soft:#def5e7;
+  --amber:#c27b00; --amber-soft:#fdf0d5;
+  --red:#e0383e; --red-soft:#fde4e5;
+  --code:#ececf1;
+  --r-xl:28px; --r-l:22px; --r-m:16px;
+  --shadow:0 1px 2px rgba(0,0,0,.04);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#000; --card:#17171a; --card-2:#222226; --text:#f3f3f5; --muted:#9a9aa3; --line:#2a2a2f;
+    --accent:#3d95ff; --accent-soft:#0f2747;
+    --green:#3fd07d; --green-soft:#0f2c1c;
+    --amber:#ffb938; --amber-soft:#33260b;
+    --red:#ff6066; --red-soft:#3a1517;
+    --code:#222226; --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#000; --card:#17171a; --card-2:#222226; --text:#f3f3f5; --muted:#9a9aa3; --line:#2a2a2f;
+  --accent:#3d95ff; --accent-soft:#0f2747;
+  --green:#3fd07d; --green-soft:#0f2c1c;
+  --amber:#ffb938; --amber-soft:#33260b;
+  --red:#ff6066; --red-soft:#3a1517;
+  --code:#222226; --shadow:none;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;-webkit-font-smoothing:antialiased;letter-spacing:-.005em}
+.wrap{max-width:880px;margin:0 auto;padding:0 16px}
+a{color:var(--accent)}
+
+.back{display:inline-block;margin-top:20px;font-size:14px;font-weight:600;text-decoration:none;padding:7px 14px;border-radius:999px;background:var(--card);box-shadow:var(--shadow)}
+.hero{padding:40px 0 20px}
+.hero h1{font-size:clamp(38px,8vw,60px);font-weight:700;line-height:1.05;margin:0;letter-spacing:-.03em}
+.hero p{margin:12px 0 0;color:var(--muted);font-size:17px;max-width:640px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;padding:7px 14px;border-radius:999px;background:var(--card);box-shadow:var(--shadow)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--green)}
+
+.tabs{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px)}
+.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding:10px 16px;scrollbar-width:none}
+.tabs .wrap::-webkit-scrollbar{display:none}
+.tabs a{flex:none;font-size:14px;font-weight:600;color:var(--muted);text-decoration:none;padding:8px 14px;border-radius:999px}
+.tabs a:hover{background:var(--card);color:var(--text)}
+
+section{padding:28px 0 4px;scroll-margin-top:60px}
+.sh{padding:0 8px;margin-bottom:12px}
+.sh h2{font-size:24px;font-weight:700;margin:0;letter-spacing:-.02em}
+.sh p{margin:4px 0 0;color:var(--muted);font-size:15px}
+
+.card{background:var(--card);border-radius:var(--r-xl);padding:20px;box-shadow:var(--shadow)}
+.card + .card{margin-top:12px}
+.card h3{margin:0 0 6px;font-size:17px}
+.card p{margin:0 0 10px;color:var(--muted);font-size:15px}
+.card p:last-child{margin-bottom:0}
+
+.list{background:var(--card);border-radius:var(--r-xl);overflow:hidden;box-shadow:var(--shadow)}
+.row{display:flex;gap:14px;align-items:flex-start;padding:14px 20px;position:relative}
+.row + .row::before{content:"";position:absolute;top:0;left:20px;right:20px;height:1px;background:var(--line)}
+.row .num{flex:none;width:30px;height:30px;border-radius:50%;background:var(--card-2);display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--muted)}
+.row .body{flex:1;min-width:0}
+.row .t{font-weight:600}
+.row .s{font-size:14px;color:var(--muted);margin-top:2px}
+
+.chip{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;white-space:nowrap;vertical-align:middle}
+.c-blue{background:var(--accent-soft);color:var(--accent)}
+.c-green{background:var(--green-soft);color:var(--green)}
+.c-amber{background:var(--amber-soft);color:var(--amber)}
+.c-red{background:var(--red-soft);color:var(--red)}
+.c-grey{background:var(--card-2);color:var(--muted)}
+
+.seg{display:inline-flex;background:var(--card-2);border-radius:999px;padding:4px;gap:2px;margin:0 0 12px 4px}
+.seg button{font:inherit;font-size:14px;font-weight:600;border:0;background:transparent;color:var(--muted);padding:7px 16px;border-radius:999px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--card);color:var(--text);box-shadow:var(--shadow)}
+
+.cmd{display:flex;align-items:flex-start;gap:8px;background:var(--code);border-radius:var(--r-m);padding:10px 10px 10px 14px;margin:8px 0 0}
+.cmd code{flex:1;min-width:0;font:13.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-word;padding-top:3px}
+.cmd button{flex:none;font:inherit;font-size:13px;font-weight:600;border:0;border-radius:10px;padding:5px 10px;background:var(--card);color:var(--text);cursor:pointer}
+.cmd button.ok{color:var(--green)}
+code.i{font:13.5px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--code);padding:1px 6px;border-radius:6px}
+
+.tree{font:14px/1.75 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:0;white-space:pre;overflow-x:auto}
+.tree .c{color:var(--muted)}
+
+.grid{display:grid;gap:12px;grid-template-columns:repeat(3,1fr)}
+@media (max-width:720px){.grid{grid-template-columns:1fr}}
+.tile{background:var(--card);border-radius:var(--r-l);padding:18px;box-shadow:var(--shadow)}
+.tile b{display:block;font-size:15px;margin-bottom:4px}
+.tile span{font-size:14px;color:var(--muted)}
+
+.verdict{display:flex;gap:12px;padding:16px 20px;position:relative}
+.verdict + .verdict::before{content:"";position:absolute;top:0;left:20px;right:20px;height:1px;background:var(--line)}
+.verdict .body p{margin:3px 0 0;color:var(--muted);font-size:15px}
+
+footer{padding:36px 24px 90px;color:var(--muted);font-size:13px}
+.fab{position:fixed;right:16px;bottom:16px;z-index:11;width:52px;height:52px;border-radius:18px;border:0;background:var(--accent);color:#fff;font-size:20px;cursor:pointer;box-shadow:0 6px 20px rgba(10,124,255,.35)}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap"><a class="back" href="kontent-zavod.html">← Контент-завод</a></div>
+<header class="hero">
+  <div class="wrap">
+    <h1>Запись Reels</h1>
+    <p>Запустил и оставил. Скрипт записывает экран, пока идут Reels, потом сам режет запись на отдельные ролики, убирает рекламу и расшифровывает речь.</p>
+    <div class="pills">
+      <span class="pill"><span class="dot"></span>Только запись экрана</span>
+      <span class="pill">Без доступа к Instagram</span>
+      <span class="pill">Windows · macOS · Linux</span>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Разделы"><div class="wrap">
+  <a href="#ustanovka">Установка</a><a href="#zapusk">Запуск</a><a href="#vo-vremya">Во время записи</a><a href="#kuda">Куда сохраняется</a><a href="#skolko">Сколько роликов</a><a href="#ban">Не забанят?</a><a href="#problemy">Если что-то не так</a>
+</div></nav>
+
+<main class="wrap">
+
+<div class="sh" style="margin-top:20px">
+  <div class="seg" id="osseg" role="group" aria-label="Система">
+    <button type="button" aria-pressed="true" data-os="win">Windows</button>
+    <button type="button" aria-pressed="false" data-os="mac">macOS</button>
+  </div>
+</div>
+
+<section id="ustanovka" style="padding-top:0">
+  <div class="sh"><h2>Установка</h2><p>Один раз, минут 15.</p></div>
+  <div class="list">
+    <div class="row"><span class="num">1</span><div class="body">
+      <div class="t">Python 3.9 или новее</div>
+      <div class="s os-win">С python.org. При установке отметьте галочку «Add Python to PATH».</div>
+      <div class="s os-mac hidden">Обычно уже есть. Проверка: <code class="i">python3 --version</code></div>
+    </div></div>
+    <div class="row"><span class="num">2</span><div class="body">
+      <div class="t">ffmpeg <span class="chip c-red">обязательно</span></div>
+      <div class="s">Именно он пишет экран.</div>
+      <div class="cmd os-win"><code>winget install Gyan.FFmpeg</code><button type="button">Копировать</button></div>
+      <div class="cmd os-mac hidden"><code>brew install ffmpeg</code><button type="button">Копировать</button></div>
+    </div></div>
+    <div class="row"><span class="num">3</span><div class="body">
+      <div class="t">Расшифровка речи <span class="chip c-grey">по желанию</span></div>
+      <div class="s">Без неё будут ролики и заметки, но без текста.</div>
+      <div class="cmd os-win"><code>pip install faster-whisper pynput</code><button type="button">Копировать</button></div>
+      <div class="cmd os-mac hidden"><code>pip3 install faster-whisper pynput</code><button type="button">Копировать</button></div>
+    </div></div>
+    <div class="row"><span class="num">4</span><div class="body">
+      <div class="t">Фильтр рекламы <span class="chip c-grey">по желанию</span></div>
+      <div class="s os-win">Установщик tesseract от UB Mannheim (github.com/UB-Mannheim/tesseract/wiki). При установке отметьте язык Russian.</div>
+      <div class="cmd os-mac hidden"><code>brew install tesseract tesseract-lang</code><button type="button">Копировать</button></div>
+    </div></div>
+    <div class="row"><span class="num">5</span><div class="body">
+      <div class="t">Скачайте скрипт</div>
+      <div class="s">Файлы <code class="i">reels_rec.py</code> и <code class="i">README.md</code> из папки проекта <code class="i">reels-recorder</code>. Положите в отдельную папку, например <span class="os-win">«Документы\reels»</span><span class="os-mac hidden">«Документы/reels»</span>.</div>
+    </div></div>
+    <div class="row os-mac hidden"><span class="num">6</span><div class="body">
+      <div class="t">Разрешите запись экрана</div>
+      <div class="s">Системные настройки → Конфиденциальность и безопасность → Запись экрана → включите Терминал. Иначе запишется чёрный экран.</div>
+    </div></div>
+  </div>
+</section>
+
+<section id="zapusk">
+  <div class="sh"><h2>Запуск</h2><p>Откройте <span class="os-win">командную строку</span><span class="os-mac hidden">Терминал</span> в папке со скриптом.</p></div>
+  <div class="card">
+    <h3>1. Найдите устройство звука</h3>
+    <p>Нужен звук системы, а не микрофон, иначе не будет расшифровки.
+      <span class="os-win">Обычно это «Стерео микшер» или «Stereo Mix». Если его нет в списке: Панель управления → Звук → Запись → правый клик → «Показать отключённые устройства» → включить.</span>
+      <span class="os-mac hidden">На Mac звук системы записывается только через BlackHole: <code class="i">brew install blackhole-2ch</code>, затем в «Настройка Audio-MIDI» создайте «Устройство с несколькими выходами» из динамиков и BlackHole и выберите его для вывода звука. В списке запомните номер BlackHole.</span>
+    </p>
+    <div class="cmd os-win"><code>cd "%USERPROFILE%\Documents\reels"
+python reels_rec.py devices</code><button type="button">Копировать</button></div>
+    <div class="cmd os-mac hidden"><code>cd ~/Documents/reels
+python3 reels_rec.py devices</code><button type="button">Копировать</button></div>
+  </div>
+  <div class="card">
+    <h3>2. Запустите и оставьте</h3>
+    <p>Эта команда пишет 30 минут, потом сама режет запись на ролики, убирает рекламу и делает расшифровку. Время задаётся в секундах: 600 — это 10 минут, 3600 — час.</p>
+    <div class="cmd os-win"><code>python reels_rec.py all --duration 1800 --height 1280 --audio "Стерео микшер (Realtek(R) Audio)"</code><button type="button">Копировать</button></div>
+    <div class="cmd os-mac hidden"><code>python3 reels_rec.py all --duration 1800 --height 1280 --screen 1 --audio 2</code><button type="button">Копировать</button></div>
+    <p style="margin-top:10px"><span class="os-win">Замените название в кавычках на своё из шага 1.</span><span class="os-mac hidden">Замените <code class="i">2</code> на номер BlackHole из шага 1, а <code class="i">1</code> на номер экрана («Capture screen N»).</span>
+      Чтобы писать только окно с лентой, добавьте <code class="i">--region x,y,ширина,высота</code>.</p>
+  </div>
+</section>
+
+<section id="vo-vremya">
+  <div class="sh"><h2>Во время записи</h2></div>
+  <div class="list">
+    <div class="row"><span class="num">1</span><div class="body"><div class="t">Откройте Reels на весь экран</div><div class="s">Или в окне, которое попадает в область записи.</div></div></div>
+    <div class="row"><span class="num">2</span><div class="body"><div class="t">Включите автопрокрутку или листайте сами</div><div class="s">В Instagram: «⋯» на ролике → «Автопрокрутка», если эта функция у вас есть. Скрипт сам не листает.</div></div></div>
+    <div class="row"><span class="num">3</span><div class="body"><div class="t">Можно отойти</div><div class="s">Компьютер не должен уснуть: на время записи отключите спящий режим и заставку.</div></div></div>
+    <div class="row"><span class="num">4</span><div class="body"><div class="t">Остановить раньше</div><div class="s"><b>F9</b> из любого окна (если поставили pynput) или <code class="i">q</code> + Enter в окне терминала. Обработка всё равно запустится.</div></div></div>
+  </div>
+</section>
+
+<section id="kuda">
+  <div class="sh"><h2>Куда сохраняется</h2><p>В папку <code class="i">recordings</code> рядом со скриптом. На каждый запуск отдельная папка с датой и временем.</p></div>
+  <div class="card">
+<pre class="tree">reels/
+├─ reels_rec.py
+└─ recordings/
+   └─ 2026-11-05_09-30-00/
+      ├─ recording.mkv      <span class="c">вся запись целиком</span>
+      ├─ notes.md           <span class="c">карточка на каждый ролик + текст</span>
+      └─ clips/
+         ├─ reel_001.mp4    <span class="c">отдельные ролики</span>
+         ├─ reel_001.txt    <span class="c">расшифровка</span>
+         ├─ reel_001.srt    <span class="c">субтитры с таймингом</span>
+         └─ ads/            <span class="c">то, что скрипт счёл рекламой</span></pre>
+    <p style="margin-top:12px">Другая папка: добавьте <code class="i">--out "<span class="os-win">D:\Reels</span><span class="os-mac hidden">~/Movies/Reels</span>"</code>.</p>
+  </div>
+</section>
+
+<section id="skolko">
+  <div class="sh"><h2>Сколько роликов записалось</h2><p>В конце скрипт пишет итог прямо в терминале.</p></div>
+  <div class="card">
+<pre class="tree"><span class="c">Готово: recordings/2026-11-05_09-30-00/recording.mkv  (1800 c, меток: 0)
+Меток нет — ищу свайпы по смене сцены…
+  reel_001.mp4: 0.0–23.4 c
+  …</span>
+  ✕ reel_014.mp4: реклама («реклама») → clips/ads/
+Нарезано роликов: 41 → clips
+Заметки: recordings/2026-11-05_09-30-00/notes.md</pre>
+  </div>
+  <div class="grid" style="margin-top:12px">
+    <div class="tile"><b>Ролики</b><span>Файлы <code class="i">reel_*.mp4</code> в <code class="i">clips</code>. Номера идут по порядку, пропуски — это реклама.</span></div>
+    <div class="tile"><b>Реклама</b><span>Папка <code class="i">clips/ads</code>. Загляните туда: изредка в неё попадает обычный ролик.</span></div>
+    <div class="tile"><b>Что дальше</b><span>Положите лучшие ролики и <code class="i">notes.md</code> в <code class="i">referensy/</code> — разберу.</span></div>
+  </div>
+</section>
+
+<section id="ban">
+  <div class="sh"><h2>Не забанят?</h2><p>Коротко: за запись экрана нет. Instagram её не видит.</p></div>
+  <div class="list">
+    <div class="verdict"><span class="chip c-green" style="height:fit-content">безопасно</span><div class="body"><b>Запись экрана</b><p>ffmpeg снимает картинку с вашего монитора. Он не заходит в Instagram, не логинится, не трогает приложение и браузер. Для Instagram это обычный просмотр ленты.</p></div></div>
+    <div class="verdict"><span class="chip c-green" style="height:fit-content">безопасно</span><div class="body"><b>Встроенная автопрокрутка</b><p>Это функция самого Instagram.</p></div></div>
+    <div class="verdict"><span class="chip c-red" style="height:fit-content">риск</span><div class="body"><b>Программы, которые листают и кликают за вас</b><p>Автокликеры, макросы и боты в браузере под вашим аккаунтом нарушают правила Instagram, за это ограничивают аккаунт. Поэтому скрипт ничего не листает.</p></div></div>
+    <div class="verdict"><span class="chip c-amber" style="height:fit-content">важно</span><div class="body"><b>Что делать с записями</b><p>Только для своего разбора. Чужие ролики и их куски не публикуйте: это нарушение авторских прав, за перезаливы блокируют. Цитируете — указывайте автора.</p></div></div>
+  </div>
+</section>
+
+<section id="problemy">
+  <div class="sh"><h2>Если что-то не так</h2></div>
+  <div class="list">
+    <div class="row"><div class="body"><div class="t">«Не найден ffmpeg»</div><div class="s">Закройте и снова откройте терминал после установки. Не помогло — переустановите ffmpeg.</div></div></div>
+    <div class="row"><div class="body"><div class="t">Чёрный экран в записи</div><div class="s os-mac hidden">Нет разрешения «Запись экрана» для Терминала (шаг 6 установки). После включения перезапустите Терминал.</div><div class="s os-win">Бывает с некоторыми видеоплеерами и защищённым контентом. Попробуйте другой браузер или выключите аппаратное ускорение в его настройках.</div></div></div>
+    <div class="row"><div class="body"><div class="t">Нет текста в заметках</div><div class="s">Запись шла без звука системы: проверьте <code class="i">--audio</code>. Или не установлен faster-whisper. Первая расшифровка скачивает модель, нужен интернет.</div></div></div>
+    <div class="row"><div class="body"><div class="t">Один ролик порезан на куски</div><div class="s">Внутри ролика резкие склейки. Повторите нарезку с меньшей чувствительностью: <code class="i">split recordings/&lt;папка&gt; --auto --threshold 0.45 --min-len 6</code>, затем <code class="i">transcribe recordings/&lt;папка&gt;</code>.</div></div></div>
+    <div class="row"><div class="body"><div class="t">Два ролика склеились в один</div><div class="s">Наоборот, понизьте порог: <code class="i">--threshold 0.2</code>.</div></div></div>
+    <div class="row"><div class="body"><div class="t">Реклама проскочила</div><div class="s">Не установлен tesseract или подпись не распознана. Удалите такой ролик вручную.</div></div></div>
+  </div>
+</section>
+
+</main>
+<footer class="wrap">Скрипт: reels-recorder/reels_rec.py, подробности в reels-recorder/README.md. Раздел «Не забанят?» — моя оценка, не юридическая консультация.</footer>
+<button class="fab" type="button" id="themebtn" aria-label="Сменить тему">◐</button>
+<script>
+var seg=document.getElementById("osseg");
+function setOS(os){
+  seg.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.os===os?"true":"false");});
+  document.querySelectorAll(".os-win").forEach(function(e){e.classList.toggle("hidden",os!=="win");});
+  document.querySelectorAll(".os-mac").forEach(function(e){e.classList.toggle("hidden",os!=="mac");});
+  try{localStorage.setItem("kz-os",os);}catch(e){}
+}
+seg.addEventListener("click",function(e){var b=e.target.closest("button"); if(b) setOS(b.dataset.os);});
+var saved=null; try{saved=localStorage.getItem("kz-os");}catch(e){}
+setOS(saved||(/Mac/i.test(navigator.platform||navigator.userAgent)?"mac":"win"));
+
+document.querySelectorAll(".cmd button").forEach(function(b){
+  b.addEventListener("click",function(){
+    var t=b.previousElementSibling.textContent;
+    function done(){b.textContent="Скопировано";b.classList.add("ok");setTimeout(function(){b.textContent="Копировать";b.classList.remove("ok");},1500);}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){fallback(t);done();});}
+    else{fallback(t);done();}
+  });
+});
+function fallback(t){var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");}catch(e){}a.remove();}
+
+var root=document.documentElement, btn=document.getElementById("themebtn");
+try{var sv=localStorage.getItem("kz-theme"); if(sv) root.setAttribute("data-theme",sv);}catch(e){}
+btn.addEventListener("click",function(){
+  var cur=root.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+  var nx=cur==="dark"?"light":"dark"; root.setAttribute("data-theme",nx);
+  try{localStorage.setItem("kz-theme",nx);}catch(e){}
+});
+</script>
+</body>
+</html>

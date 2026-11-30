@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Контент-завод Reels</title>
+<style>
+:root{
+  --bg:#f2f2f6; --card:#fcfcfe; --card-2:#ececf1; --text:#111114; --muted:#6c6c74; --line:#e2e2e8;
+  --accent:#0a7cff; --accent-soft:#e3efff; --on-accent:#fff;
+  --green:#1a9e52; --green-soft:#def5e7;
+  --amber:#c27b00; --amber-soft:#fdf0d5;
+  --red:#e0383e; --red-soft:#fde4e5;
+  --violet:#7a5af5; --violet-soft:#ece7fe;
+  --r-xl:28px; --r-l:22px; --r-m:16px;
+  --shadow:0 1px 2px rgba(0,0,0,.04);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#000; --card:#17171a; --card-2:#222226; --text:#f3f3f5; --muted:#9a9aa3; --line:#2a2a2f;
+    --accent:#3d95ff; --accent-soft:#0f2747; --on-accent:#fff;
+    --green:#3fd07d; --green-soft:#0f2c1c;
+    --amber:#ffb938; --amber-soft:#33260b;
+    --red:#ff6066; --red-soft:#3a1517;
+    --violet:#a48bff; --violet-soft:#241c44;
+    --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#000; --card:#17171a; --card-2:#222226; --text:#f3f3f5; --muted:#9a9aa3; --line:#2a2a2f;
+  --accent:#3d95ff; --accent-soft:#0f2747; --on-accent:#fff;
+  --green:#3fd07d; --green-soft:#0f2c1c;
+  --amber:#ffb938; --amber-soft:#33260b;
+  --red:#ff6066; --red-soft:#3a1517;
+  --violet:#a48bff; --violet-soft:#241c44;
+  --shadow:none;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;-webkit-font-smoothing:antialiased;letter-spacing:-.005em}
+.wrap{max-width:880px;margin:0 auto;padding:0 16px}
+
+.hero{min-height:44vh;display:flex;flex-direction:column;justify-content:flex-end;padding:56px 0 28px}
+.hero .wrap{width:100%}
+.hero h1{font-size:clamp(38px,8vw,60px);font-weight:700;line-height:1.05;margin:0;letter-spacing:-.03em}
+.hero p{margin:12px 0 0;color:var(--muted);font-size:17px;max-width:620px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;padding:7px 14px;border-radius:999px;background:var(--card);box-shadow:var(--shadow)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--green)}
+
+.tabs{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px)}
+.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding:10px 16px;scrollbar-width:none}
+.tabs .wrap::-webkit-scrollbar{display:none}
+.tabs a{flex:none;font-size:14px;font-weight:600;color:var(--muted);text-decoration:none;padding:8px 14px;border-radius:999px;transition:background .2s,color .2s}
+.tabs a:hover,.tabs a.on{background:var(--card);color:var(--text)}
+
+section{padding:28px 0 4px;scroll-margin-top:60px}
+.sh{padding:0 8px;margin-bottom:12px}
+.sh h2{font-size:24px;font-weight:700;margin:0;letter-spacing:-.02em}
+.sh p{margin:4px 0 0;color:var(--muted);font-size:15px}
+
+.card{background:var(--card);border-radius:var(--r-xl);padding:20px;box-shadow:var(--shadow)}
+.card + .card{margin-top:12px}
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+@media (max-width:720px){.g4{grid-template-columns:repeat(2,1fr)}.g2{grid-template-columns:1fr}}
+
+.tile{background:var(--card);border-radius:var(--r-l);padding:18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:6px;min-height:118px}
+.tile .ic{width:34px;height:34px;border-radius:12px;display:grid;place-items:center;font-size:16px;font-weight:700}
+.tile b{font-size:30px;line-height:1;letter-spacing:-.03em;margin-top:auto}
+.tile span{font-size:13px;color:var(--muted);line-height:1.35}
+.ic.blue{background:var(--accent-soft);color:var(--accent)}
+.ic.green{background:var(--green-soft);color:var(--green)}
+.ic.amber{background:var(--amber-soft);color:var(--amber)}
+.ic.red{background:var(--red-soft);color:var(--red)}
+.ic.violet{background:var(--violet-soft);color:var(--violet)}
+
+.list{background:var(--card);border-radius:var(--r-xl);overflow:hidden;box-shadow:var(--shadow)}
+.row{display:flex;gap:14px;align-items:flex-start;padding:14px 20px;position:relative}
+.row + .row::before{content:"";position:absolute;top:0;left:20px;right:20px;height:1px;background:var(--line)}
+.row .num{flex:none;width:30px;height:30px;border-radius:50%;background:var(--card-2);display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--muted)}
+.row .body{flex:1;min-width:0}
+.row .t{font-weight:600}
+.row .s{font-size:14px;color:var(--muted);margin-top:2px}
+.row .end{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+@media (max-width:560px){.row{flex-wrap:wrap}.row .end{flex-direction:row;width:100%;padding-left:44px;justify-content:flex-start}}
+
+.chip{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.c-blue{background:var(--accent-soft);color:var(--accent)}
+.c-green{background:var(--green-soft);color:var(--green)}
+.c-amber{background:var(--amber-soft);color:var(--amber)}
+.c-red{background:var(--red-soft);color:var(--red)}
+.c-violet{background:var(--violet-soft);color:var(--violet)}
+.c-grey{background:var(--card-2);color:var(--muted)}
+
+.formula{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media (max-width:720px){.formula{grid-template-columns:1fr 1fr}}
+.fstep{background:var(--card);border-radius:var(--r-l);padding:16px;box-shadow:var(--shadow)}
+.fstep .time{font-size:12px;font-weight:700;color:var(--accent)}
+.fstep b{display:block;font-size:17px;margin:4px 0 2px}
+.fstep span{font-size:14px;color:var(--muted)}
+
+.seg{display:inline-flex;background:var(--card-2);border-radius:999px;padding:4px;gap:2px;margin:0 0 12px 4px;flex-wrap:wrap}
+.seg button{font:inherit;font-size:14px;font-weight:600;border:0;background:transparent;color:var(--muted);padding:7px 14px;border-radius:999px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--card);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+
+details.sc{background:var(--card);border-radius:var(--r-xl);box-shadow:var(--shadow);margin-bottom:10px;overflow:hidden}
+details.sc summary{list-style:none;cursor:pointer;padding:18px 20px;display:flex;gap:14px;align-items:flex-start}
+details.sc summary::-webkit-details-marker{display:none}
+.sc .big{flex:none;width:44px;height:44px;border-radius:15px;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font-weight:700;font-size:18px}
+.sc .head{flex:1;min-width:0}
+.sc .head b{display:block;font-size:17px;line-height:1.3}
+.sc .head q{display:block;color:var(--muted);font-size:14px;margin-top:4px;quotes:"«" "»"}
+.sc .head .chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.sc .chev{flex:none;width:30px;height:30px;border-radius:50%;background:var(--card-2);display:grid;place-items:center;color:var(--muted);transition:transform .25s;font-size:14px}
+details.sc[open] .chev{transform:rotate(180deg)}
+.sc .in{padding:0 20px 20px}
+.meta{font-size:14px;color:var(--muted);margin:0 0 12px}
+.blk{display:grid;gap:6px;margin-bottom:12px}
+.blk div{display:grid;grid-template-columns:112px 1fr;gap:10px;background:var(--card-2);border-radius:var(--r-m);padding:10px 14px;font-size:15px}
+.blk em{font-style:normal;font-size:12px;font-weight:700;color:var(--accent);padding-top:2px;text-transform:uppercase;letter-spacing:.03em}
+@media (max-width:560px){.blk div{grid-template-columns:1fr;gap:2px}}
+.box{border-radius:var(--r-m);padding:12px 14px;margin-top:8px;font-size:15px}
+.box b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:3px}
+.box.src{background:var(--violet-soft)} .box.src b{color:var(--violet)}
+.box.need{background:var(--amber-soft)} .box.need b{color:var(--amber)}
+.box.sober{background:var(--card-2)} .box.sober b{color:var(--muted)}
+.box.cap{border:1px solid var(--line)} .box.cap b{color:var(--muted)}
+.q{color:var(--amber);font-weight:700}
+
+.bar{display:flex;height:14px;border-radius:999px;overflow:hidden;gap:3px;margin:6px 0 14px}
+.bar span{display:block;height:100%;border-radius:999px}
+.legend{display:grid;gap:8px}
+.legend div{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:15px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:10px}
+.legend small{color:var(--muted);text-align:right}
+
+ul.clean{margin:0;padding-left:18px}
+ul.clean li{margin:5px 0}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.card h3{font-size:17px;margin:0 0 10px}
+
+.issue{display:flex;gap:14px;padding:16px 20px;position:relative}
+.issue + .issue::before{content:"";position:absolute;top:0;left:20px;right:20px;height:1px;background:var(--line)}
+.issue .lvl{flex:none;width:10px;height:10px;border-radius:50%;margin-top:7px}
+.issue b{display:block}
+.issue p{margin:3px 0 0;color:var(--muted);font-size:15px}
+
+footer{padding:36px 24px 90px;color:var(--muted);font-size:13px}
+.fab{position:fixed;right:16px;bottom:16px;z-index:11;width:52px;height:52px;border-radius:18px;border:0;background:var(--accent);color:#fff;font-size:20px;cursor:pointer;box-shadow:0 6px 20px rgba(10,124,255,.35)}
+.hidden{display:none!important}
+
+table.map{border-collapse:collapse;width:100%;font-size:14px;min-width:640px}
+table.map th,table.map td{text-align:left;padding:10px 12px;vertical-align:top;border-top:1px solid var(--line)}
+table.map th{font-size:12px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.04em;border-top:0}
+table.map td:first-child{font-weight:600;width:22%}
+table.map td.off{color:var(--muted);font-style:italic}
+.tw{overflow-x:auto;background:var(--card);border-radius:var(--r-xl);box-shadow:var(--shadow);padding:6px}
+.p03{color:var(--accent);font-weight:600}
+.pass{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px}
+.pass div{background:var(--accent-soft);border-radius:var(--r-m);padding:10px 12px;font-size:14px}
+.pass div b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--accent);margin-bottom:2px}
+@media (max-width:560px){.pass{grid-template-columns:1fr}}
+.quote p{margin:0 0 6px}
+.verdict{display:flex;gap:12px;padding:16px 20px;position:relative}
+.verdict + .verdict::before{content:"";position:absolute;top:0;left:20px;right:20px;height:1px;background:var(--line)}
+.verdict .body p{margin:3px 0 0;color:var(--muted);font-size:15px}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <h1>Контент-завод</h1>
+    <p>Reels для блога «Почему мы так живём». Пересобран от ценности для зрителя: сначала задача и польза, потом подача и история.</p>
+    <div class="pills">
+      <span class="pill"><span class="dot"></span>Пересобран 03.11.2026</span>
+      <span class="pill">Партия 03 · 7 роликов</span>
+      <span class="pill">Паланик · Клир · Мэнсон · Хаузел</span>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Разделы"><div class="wrap">
+  <a href="#printsip">Принцип</a><a href="#format">Формат</a><a href="#karta">Карта</a><a href="#partiya">Партия 03</a><a href="#stili">Стили</a><a href="#nedelya">Неделя</a><a href="#referensy">Референсы</a><a href="#ocenka">Твои скрины</a><a href="#granitsy">Границы</a><a href="#tsifry">Цифры</a><a href="#trezvo">Трезво</a><a href="#dalshe">Дальше</a><a href="zapis-reels.html">Запись Reels ↗</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="printsip">
+  <div class="sh"><h2>Ценность прежде всего</h2><p>Перед сценарием заполняется паспорт. Нет ответа хотя бы на один вопрос — сценарий не пишем.</p></div>
+  <div class="list">
+    <div class="row"><span class="num">1</span><div class="body"><div class="t">Сегмент</div><div class="s">С1 — ядро 30–35, вечер в ленте · С2 — 25–29, боится упустить годы · С3 — 36–40+, кажется, что поздно</div></div></div>
+    <div class="row"><span class="num">2</span><div class="body"><div class="t">Ступень лестницы внимания</div><div class="s">Где сейчас этот человек: от «это про меня» до «как решается»</div></div></div>
+    <div class="row"><span class="num">3</span><div class="body"><div class="t">Задача зрителя</div><div class="s">Что у него болит или что он хочет понять, его словами</div></div></div>
+    <div class="row"><span class="num">4</span><div class="body"><div class="t">Что унесёт</div><div class="s">Инструмент · тест на себе · расчёт · переворот понимания · разрешение</div></div></div>
+    <div class="row"><span class="num">5</span><div class="body"><div class="t">Почему сохранят или перешлют</div><div class="s">Если причины нет, польза слабая</div></div></div>
+    <div class="row"><span class="num">6</span><div class="body"><div class="t">Тест «без Саши» <span class="chip c-violet">главный</span></div><div class="s">Вырежи мою историю. Польза осталась — ролик готов. Ничего не осталось — это дневник, а не ролик.</div></div></div>
+  </div>
+</section>
+
+<section id="format">
+  <div class="sh"><h2>Формат: 9 блоков</h2><p>Из твоего референса. Блоки 7 и 8 по желанию, в 40 секундах их часто нет.</p></div>
+  <div class="grid g4">
+    <div class="fstep"><div class="time">0–3 с</div><b>Хук</b><span>Цифра, сцена или переворот совета. Текст на экране.</span></div>
+    <div class="fstep"><div class="time">3–8 с</div><b>Зона удержания</b><span>Обещание пользы: что зритель получит, если досмотрит.</span></div>
+    <div class="fstep"><div class="time">8–40 с</div><b>Блоки 1–3 и зацепки</b><span>Польза по частям. Зацепка перед каждым блоком — вопрос или «а теперь главное».</span></div>
+    <div class="fstep"><div class="time">40–55 с</div><b>Заключение и CTA</b><span>Вывод в одну фразу. CTA «сейчас» и «с лид-магнитом».</span></div>
+  </div>
+</section>
+
+<section id="karta">
+  <div class="sh"><h2>Карта контента</h2><p>Лестница внимания из твоего референса × три сегмента. Синим — уже в партии 03.</p></div>
+  <div class="tw"><table class="map">
+    <thead><tr><th>Ступень</th><th>С1 · 30–35</th><th>С2 · 25–29</th><th>С3 · 36–40+</th></tr></thead>
+    <tbody>
+      <tr><td>1. Узнавание</td><td class="p03">Сколько дней ты отдаёшь экрану</td><td>Ты сейчас свайпнешь это видео</td><td>Вспомни прошлый вторник</td></tr>
+      <tr><td>2. Формулирование проблемы</td><td class="p03">Куда исчезает вечер</td><td>Почему лента не отдыхает</td><td>После работы нет сил, кроме ленты</td></tr>
+      <tr><td>3. Переворот рамки</td><td class="p03">Ты не ленивый, ты сова</td><td>«Найди предназначение» не работает</td><td>В 40 мозг всё ещё учится</td></tr>
+      <tr><td>4. Механика</td><td class="p03">Телефон утром: сигнал, а не воля</td><td>Почему игры затягивают</td><td>Почему «с понедельника» не наступает</td></tr>
+      <tr><td>5. Если не решить</td><td class="p03">Третья неделя и правило двух пропусков</td><td>Почему 10 лет пролетают как два</td><td>Пять привычек с понедельника = срыв</td></tr>
+      <tr><td>6. Как решается</td><td class="p03">Разгрузить голову за 5 минут</td><td>20 минут в день = 120 часов в год</td><td>Одно новое в неделю</td></tr>
+      <tr><td>7. Закрытие страхов</td><td>Почему первый шаг страшнее всего</td><td class="p03">Тебя замечают вдвое реже</td><td class="p03">Тебя замечают вдвое реже</td></tr>
+      <tr><td>8. Почему этот метод</td><td class="off" colspan="3">с 3-го месяца: «Как я проверяю, что ИИ не врёт» как демонстрация метода</td></tr>
+      <tr><td>9. Почему мы лучшие</td><td class="off" colspan="3">со 2-го месяца: ежемесячный отчёт «Месяц блога»</td></tr>
+      <tr><td>10. Вход в воронку</td><td class="off" colspan="3">после лид-магнита «План на 7 дней без залипания»</td></tr>
+    </tbody>
+  </table></div>
+  <div class="card" style="margin-top:12px"><h3>Трезво про лестницу</h3><p style="margin:0;color:var(--muted)">Ступени 8–10 на старте не работают: без продукта и лид-магнита это самореклама из ниоткуда. Строка «почему решать платно» к тебе не относится, ты ничего не продаёшь. Первые два месяца — ступени 1–7, и примерно половина роликов на 1–4, там новые зрители.</p></div>
+</section>
+
+<section id="partiya">
+  <div class="sh"><h2>Партия 03</h2><p>7 роликов. Нажми, чтобы открыть паспорт ценности и сценарий.</p></div>
+  <div class="seg" role="group" aria-label="Подача" id="sseg">
+    <button type="button" aria-pressed="true" data-s="all">Все</button>
+    <button type="button" aria-pressed="false" data-s="Паланик">Паланик</button>
+    <button type="button" aria-pressed="false" data-s="Клир">Клир</button>
+    <button type="button" aria-pressed="false" data-s="Мэнсон">Мэнсон</button>
+    <button type="button" aria-pressed="false" data-s="Хаузел">Хаузел</button>
+  </div>
+  <div id="scripts"><details class="sc" data-s="Паланик"><summary><span class="big">1</span><span class="head"><b>Сколько дней в году ты отдаёшь экрану</b><q>Пять часов в день. Это не много. Так живут все.</q><span class="chips"><span class="chip c-grey">Нед. 1, Пн</span><span class="chip c-violet">Паланик</span><span class="chip c-blue">Узнавание</span><span class="chip c-green">можно снимать</span></span></span><span class="chev">▾</span></summary><div class="in"><div class="pass"><div><b>Задача зрителя</b>чувствует, что время утекает, но не знает сколько</div><div><b>Унесёт</b>формулу «часы в день × 365 ÷ 24 = дней в году» и свою цифру</div><div><b>Почему перешлют</b>цифру хочется показать другу или партнёру</div><div><b>Тест «без Саши»</b>формула работает и без моей истории ✓</div><div><b>Сегмент / ступень</b>С1 · Узнавание («это про меня»)</div></div><p class="meta"><b>Подача:</b> Паланик: рефрен «Посчитай», короткие рубленые фразы, бытовая «мусорная» деталь, сравнение в конце.<br>~45 сек · <b>Кадр:</b> экран телефона с экранным временем крупно, потом лицо · <b>На экране:</b> «5 ч/день = 76 дней/год».</p><div class="blk"><div><em>Хук</em><span>«Пять часов в день. Это не много. Так живут все».</span></div><div><em>Зона удержания</em><span>«Пять часов в день — это семьдесят шесть дней в году. Два с половиной месяца. Лицом в экран».</span></div><div><em>Блок 1</em><span>«Посчитай. Открой экранное время. Умножь на триста шестьдесят пять. Раздели на двадцать четыре. Это дни. Твои дни».</span></div><div><em>Зацепка 1</em><span>«Я посчитал своё. Мне не понравилось».</span></div><div><em>Блок 2</em><span>«Четыре года онлайн-игр. С семи вечера до полуночи. Выходные целиком. Девять тысяч часов. Это больше года. Целый год, от которого я помню загрузочный экран».</span></div><div><em>Зацепка 2</em><span>«Но цифра не для того, чтобы стыдиться».</span></div><div><em>Блок 3</em><span>«Цифра как чек в ресторане. Ты его не заказывал, но он лежит перед тобой. И теперь ты знаешь, сколько стоил вечер».</span></div><div><em>Заключение</em><span>«Посчитай. Просто посчитай».</span></div><div><em>CTA сейчас</em><span>«Напиши, сколько дней вышло у тебя. Без стыда. У меня было больше года». <b>С лид-магнитом:</b> «Напиши &quot;7 дней&quot;, пришлю план, как вернуть хотя бы час в день».</span></div></div><div class="box need"><b>Нужно от тебя</b>ничего обязательного. Если готов, покажи в кадре своё экранное время (в ответах «5–6 часов, может, больше»).</div><div class="box cap"><b>Подпись</b>Пять часов в день — 76 дней в году. Формула на 10 секунд: часы × 365 ÷ 24. Посчитай свои. #почемумытак #экранноевремя #телефон #время #привычки</div><div class="box sober"><b>Трезво</b>Арифметика проверена: 5 × 365 / 24 = 76; 9 000 / 24 = 375 дней. Ролик почти без источника, и это нормально, потому что польза здесь в расчёте. Рефрен «Посчитай» звучит три раза, четвёртый уже будет перебором.</div></div></details>
+<details class="sc" data-s="Клир"><summary><span class="big">2</span><span class="head"><b>Узнай свой хронотип за одни выходные</b><q>Ты не ленивый. Ты, возможно, просто сова. Проверь за одни выходные.</q><span class="chips"><span class="chip c-grey">Нед. 1, Ср</span><span class="chip c-violet">Клир</span><span class="chip c-blue">Переворот рамки</span><span class="chip c-amber">есть [?]</span></span></span><span class="chev">▾</span></summary><div class="in"><div class="pass"><div><b>Задача зрителя</b>винит себя, что не может вставать рано</div><div><b>Унесёт</b>способ за одни выходные узнать свой хронотип по середине сна</div><div><b>Почему сохранят</b>это инструкция, которую выполняют позже, в субботу</div><div><b>Тест «без Саши»</b>✓</div><div><b>Сегмент / ступень</b>С1, С2 · Переворот рамки («я думал, что ленивый, а оказывается, у меня другой хронотип»)</div></div><p class="meta"><b>Подача:</b> Клир: одна идея, нумерованные шаги, спокойная ясность, вывод в формуле.<br>~50 сек · <b>Кадр:</b> лицо, перебивки: часы, лист с расчётом · <b>На экране:</b> «середина сна = ?».</p><div class="blk"><div><em>Хук</em><span>«Ты не ленивый. Ты, возможно, просто сова. Проверь за одни выходные».</span></div><div><em>Зона удержания</em><span>«Нужны две цифры и минута на расчёт».</span></div><div><em>Блок 1</em><span>«Шаг первый. В выходной ложись, когда захочется, и вставай без будильника. Шаг второй. Запиши, во сколько уснул и во сколько проснулся. Шаг третий. Найди середину. Уснул в час, проснулся в девять — середина в пять».</span></div><div><em>Зацепка 1</em><span>«Теперь сравни».</span></div><div><em>Блок 2</em><span>«Похожую анкету группа хронобиолога Тилля Рённеберга раздала огромному числу людей. У большинства взрослых середина сна в выходной приходится примерно на четыре–пять утра. Раньше — ты ближе к жаворонкам. Шесть и позже — ты сова. И это не характер, а во многом биология».</span></div><div><em>Зацепка 2</em><span>«Что с этим делать?»</span></div><div><em>Блок 3</em><span>«Не воевать. Ставить важное на свои лучшие часы. Я сова, встаю в 7:30. Программирование я учил вечером, по часу в день, год. Этого хватило, чтобы сменить профессию».</span></div><div><em>Заключение</em><span>«Цель не встать раньше. Цель — делать важное, когда голова работает».</span></div><div><em>CTA сейчас</em><span>«Посчитай в эти выходные и напиши свою середину сна». <b>С лид-магнитом:</b> «Напиши &quot;сова&quot;, пришлю таблицу для расчёта».</span></div></div><div class="box src"><b>Источник в кадре</b>T. Roenneberg и др., Munich ChronoType Questionnaire; «Life between clocks», Journal of Biological Rhythms, 2003.</div><div class="box need"><b>Нужно от тебя</b>своя середина сна в выходной <span class="q">[?]</span>. Это усилит блок 3.</div><div class="box cap"><b>Подпись</b>Ранний подъём не делает тебя успешнее. Сначала узнай свой хронотип: середина сна в выходной без будильника. Способ на 1 минуту. #почемумытак #сова #хронотип #сон #продуктивность</div><div class="box sober"><b>Трезво</b>Пороги «4–5 утра — среднее, 6 и позже — сова» я привёл по памяти, в исследованиях они зависят от возраста и страны. Сверь с первоисточником и, если сомневаешься, говори «у большинства взрослых — под утро». Сам метод с серединой сна в свободный день верный, на нём построена анкета.</div></div></details>
+<details class="sc" data-s="Паланик"><summary><span class="big">3</span><span class="head"><b>Телефон утром: убери сигнал, а не силу воли</b><q>Глаза ещё закрыты. А рука уже знает, где тумбочка.</q><span class="chips"><span class="chip c-grey">Нед. 1, Пт</span><span class="chip c-violet">Паланик</span><span class="chip c-blue">Механика</span><span class="chip c-green">можно снимать</span></span></span><span class="chev">▾</span></summary><div class="in"><div class="pass"><div><b>Задача зрителя</b>первым делом хватает телефон и ругает себя</div><div><b>Унесёт</b>одно изменение обстановки: зарядка в другой комнате</div><div><b>Почему сохранят</b>простое действие на сегодня вечером</div><div><b>Тест «без Саши»</b>✓</div><div><b>Сегмент / ступень</b>С1 · Механика («почему так происходит»)</div></div><p class="meta"><b>Подача:</b> Паланик: второе лицо, физические детали, «обожжённые» фразы («воля спит дольше тебя»), рефрен «убери сигнал».<br>~45 сек · <b>Кадр:</b> тёмная спальня, рука тянется к тумбочке, тумбочка пустая · <b>На экране:</b> «≈43% — на автомате».</p><div class="blk"><div><em>Хук</em><span>«Глаза ещё закрыты. А рука уже знает, где тумбочка».</span></div><div><em>Зона удержания</em><span>«Это не ты решил. Ты в этой сцене пассажир».</span></div><div><em>Блок 1</em><span>«Психолог Венди Вуд с коллегами попросили людей записывать всё, что они делают за день. Около сорока трёх процентов оказалось на автомате. Без решения».</span></div><div><em>Зацепка 1</em><span>«А теперь главное. Что запускает автомат?»</span></div><div><em>Блок 2</em><span>«Не желание. Сигнал. Тумбочка. Зарядка. Чёрный прямоугольник в сантиметре от руки. Воля тут ни при чём. Воля спит дольше тебя».</span></div><div><em>Зацепка 2</em><span>«Поэтому лечится не силой. Лечится расстоянием».</span></div><div><em>Блок 3</em><span>«Убери сигнал. Зарядка в коридор. Будильник отдельный, самый простой, с кнопкой. Первое утро рука всё равно пойдёт к тумбочке. Тумбочка будет пустая».</span></div><div><em>Заключение</em><span>«Убери сигнал. Остальное привычка сделает сама. Я начинаю завтра и через неделю покажу, что вышло».</span></div><div><em>CTA сейчас</em><span>«Подпишись, чтобы увидеть итог недели». <b>С лид-магнитом:</b> «Напиши &quot;утро&quot;, пришлю план на 7 дней».</span></div></div><div class="box src"><b>Источник в кадре</b>W. Wood, J. Quinn, D. Kashy, «Habits in everyday life», JPSP, 2002; W. Wood, «Good Habits, Bad Habits», 2019.</div><div class="box cap"><b>Подпись</b>Утренний телефон — это не слабость, а сигнал на тумбочке. Убери сигнал, и привычке не за что зацепиться. #почемумытак #телефон #утро #привычки #цифровойдетокс</div><div class="box sober"><b>Трезво</b>Это самая конкурентная тема ниши, и спасает её только честный эксперимент. CTA обязывает тебя начать на следующий день и снять итог. Если не готов, убери из заключения «я начинаю завтра».</div></div></details>
+<details class="sc" data-s="Мэнсон"><summary><span class="big">4</span><span class="head"><b>Почему бросаешь на третьей неделе и правило двух пропусков</b><q>Неприятная правда: ты не слабак. Ты просто поверил в 21 день.</q><span class="chips"><span class="chip c-grey">Нед. 2, Пн</span><span class="chip c-violet">Мэнсон</span><span class="chip c-blue">Если не решить → как решается</span><span class="chip c-green">можно снимать</span></span></span><span class="chev">▾</span></summary><div class="in"><div class="pass"><div><b>Задача зрителя</b>снова бросил начатое и решил, что слабак</div><div><b>Унесёт</b>нормальность «ямы» третьей недели и одно правило: можно пропустить, нельзя пропустить два раза подряд</div><div><b>Почему сохранят</b>правило хочется вспомнить в день срыва, и CTA прямо говорит, когда</div><div><b>Тест «без Саши»</b>✓</div><div><b>Сегмент / ступень</b>С1, С2 · Что будет, если не решить → как решается</div></div><p class="meta"><b>Подача:</b> Мэнсон: прямота, контринтуитивный тезис, «неприятная правда», лёгкая грубоватость без мата.<br>~55 сек · <b>Кадр:</b> в камеру, спокойно, чуть насмешливо · <b>На экране:</b> «21 → 66».</p><div class="blk"><div><em>Хук</em><span>«Неприятная правда: ты не слабак. Ты просто поверил в двадцать один день».</span></div><div><em>Зона удержания</em><span>«Эту цифру пересказали миллион раз. Она неправильная».</span></div><div><em>Блок 1</em><span>«Двадцать один день пошёл из книги пластического хирурга шестидесятых, и речь там была о другом. Когда в 2010 году привычки впервые нормально измерили, в среднем вышло шестьдесят шесть дней. Разброс — от восемнадцати до двухсот с лишним».</span></div><div><em>Зацепка 1</em><span>«Что это значит для тебя?»</span></div><div><em>Блок 2</em><span>«На третьей неделе тебе не должно быть легко. Новизна уже кончилась, а автомата ещё нет. Если тяжело — всё идёт по плану. Это не поломка, это середина дороги».</span></div><div><em>Зацепка 2</em><span>«И там же нашлось кое-что поважнее».</span></div><div><em>Блок 3</em><span>«Один пропуск почти ничего не ломает. Ломает другое: после пропуска ты говоришь себе &quot;всё, сорвался&quot; и бросаешь. Поэтому правило одно. Пропустить можно. Два раза подряд — нельзя. Его хорошо сформулировал Джеймс Клир, и оно держит мой английский седьмой месяц. Пропуски были. Бросить — нет».</span></div><div><em>Заключение</em><span>«Ты не слабак. Ты на трети пути».</span></div><div><em>CTA сейчас</em><span>«Сохрани и открой на двадцать второй день». <b>С лид-магнитом:</b> «Напиши &quot;66&quot;, пришлю трекер, где пропуск — не провал».</span></div></div><div class="box src"><b>Источник в кадре</b>P. Lally и др., European Journal of Social Psychology, 2010; M. Maltz, «Psycho-Cybernetics», 1960; J. Clear, «Атомные привычки», 2018.</div><div class="box cap"><b>Подпись</b>Привычка в среднем формируется 66 дней, а не 21. Третья неделя — самое тяжёлое место. Правило: пропустить можно, два раза подряд нельзя. #почемумытак #привычки #мотивация #дисциплина #саморазвитие</div><div class="box sober"><b>Трезво</b>Мэнсон держится на дерзости, а твой голос спокойный. Если «неприятная правда» звучит у тебя неестественно, начни с «Двадцать один день — неправда» без предисловия. И не называй 66 «правильной» цифрой: это среднее с огромным разбросом.</div></div></details>
+<details class="sc" data-s="Клир"><summary><span class="big">5</span><span class="head"><b>Разгрузить голову перед сном за 5 минут</b><q>Вот способ за пять минут выключить шум в голове перед сном.</q><span class="chips"><span class="chip c-grey">Нед. 2, Ср</span><span class="chip c-violet">Клир</span><span class="chip c-blue">Как решается</span><span class="chip c-amber">есть [?]</span></span></span><span class="chev">▾</span></summary><div class="in"><div class="pass"><div><b>Задача зрителя</b>перед сном в голове крутятся дела</div><div><b>Унесёт</b>технику из двух шагов: выписать и назначить «когда»</div><div><b>Почему сохранят</b>короткая инструкция на вечер</div><div><b>Тест «без Саши»</b>✓</div><div><b>Сегмент / ступень</b>С1, С3 · Как решается проблема</div></div><p class="meta"><b>Подача:</b> Клир: шаги, «почему работает именно второй шаг», финальная формула.<br>~45 сек · <b>Кадр:</b> тетрадь и ручка, потом экран с заметками (без названия приложения) · <b>На экране:</b> «выписать → назначить когда».</p><div class="blk"><div><em>Хук</em><span>«Вот способ за пять минут выключить шум в голове перед сном».</span></div><div><em>Зона удержания</em><span>«Два шага. Второй важнее первого».</span></div><div><em>Блок 1</em><span>«Шаг первый: выпиши на бумагу всё, что крутится. Оплатить, позвонить, не забыть. Всё подряд, без порядка».</span></div><div><em>Зацепка 1</em><span>«Обычно на этом останавливаются. И это не работает».</span></div><div><em>Блок 2</em><span>«Шаг второй: напротив каждого пункта напиши, когда ты это сделаешь. Не &quot;потом&quot;. День и время. Психологи Масикампо и Баумайстер в 2011 году показали: незаконченное дело крутится в голове, пока у него нет плана. Само дело можно не делать. Достаточно решить, когда».</span></div><div><em>Зацепка 2</em><span>«А если дел слишком много?»</span></div><div><em>Блок 3</em><span>«Я сбрасываю всё в заметки, а ИИ помогает разобрать: что срочно, что на неделю, что вычеркнуть. Уходит <span class="q">[?]</span> минут».</span></div><div><em>Заключение</em><span>«Шуму в голове не нужна сила воли. Ему нужна ручка».</span></div><div><em>CTA сейчас</em><span>«Сохрани и попробуй сегодня перед сном». <b>С лид-магнитом:</b> «Напиши &quot;голова&quot;, пришлю шаблон моих заметок».</span></div></div><div class="box src"><b>Источник в кадре</b>E. J. Masicampo, R. F. Baumeister, «Consider it done!», JPSP, 2011.</div><div class="box need"><b>Нужно от тебя</b>сколько минут уходит на разбор <span class="q">[?]</span>.</div><div class="box cap"><b>Подпись</b>Голова шумит, пока у дел нет плана. Два шага на 5 минут: выписать и назначить «когда». #почемумытак #сон #планирование #второймозг #продуктивность</div><div class="box sober"><b>Трезво</b>Блок 3 можно вырезать целиком, и польза не пострадает. Это хороший знак. Шаблон заметок — реальный кандидат во второй лид-магнит.</div></div></details>
+<details class="sc" data-s="Паланик"><summary><span class="big">6</span><span class="head"><b>Куда исчезает вечер</b><q>Семь вечера. Ты дома. Ботинки ещё в прихожей.</q><span class="chips"><span class="chip c-grey">Нед. 2, Пт</span><span class="chip c-violet">Паланик</span><span class="chip c-blue">Формулирование проблемы</span><span class="chip c-green">можно снимать</span></span></span><span class="chev">▾</span></summary><div class="in"><div class="pass"><div><b>Задача зрителя</b>вечер пропадает, и непонятно куда</div><div><b>Унесёт</b>тест «вспомни три вещи» и правило «одно дело до ленты»</div><div><b>Почему перешлют</b>узнаваемая сцена, «это мы с тобой»</div><div><b>Тест «без Саши»</b>✓</div><div><b>Сегмент / ступень</b>С1 · Формулирование проблемы («как понять, что у тебя это»)</div></div><p class="meta"><b>Подача:</b> Паланик: рефрен времени «19:00 … 23:40», перечисление мусорных деталей ленты, кольцевая композиция.<br>~50 сек · <b>Кадр:</b> таймлапс часов, ботинки в прихожей, телефон в руке · <b>На экране:</b> «19:00 → 23:40».</p><div class="blk"><div><em>Хук</em><span>«Семь вечера. Ты дома. Ботинки ещё в прихожей».</span></div><div><em>Зона удержания</em><span>«Одно видео. Ещё одно. Кот. Чужой ремонт кухни. Чей-то отпуск. Двадцать три сорок».</span></div><div><em>Блок 1</em><span>«Ты не помнишь ни одного. И это не провал памяти. Так устроено».</span></div><div><em>Зацепка 1</em><span>«Почему вечер не запоминается?»</span></div><div><em>Блок 2</em><span>«Научная журналистка Клаудия Хаммонд описывает парадокс отпуска. Неделя на море в памяти длиннее, чем месяц работы. Новое растягивает время. Одинаковое сжимает. Лента — сотня одинаковых секунд. Памяти не за что схватиться».</span></div><div><em>Зацепка 2</em><span>«Проверь на себе. Прямо сейчас».</span></div><div><em>Блок 3</em><span>«Назови три вещи, которые сделал вчера после работы. Не можешь? Вот куда делся вечер. Сегодня сделай одну вещь до того, как открыть ленту. Любую. Позвонить. Пройтись. Десять минут книги. Это и будет то, что ты вспомнишь».</span></div><div><em>Заключение</em><span>«Семь вечера. Ты дома. Что ты вспомнишь сегодня?»</span></div><div><em>CTA сейчас</em><span>«Напиши, что было твоей одной вещью сегодня». <b>С лид-магнитом:</b> «Напиши &quot;вечер&quot;, пришлю план на 7 дней».</span></div></div><div class="box src"><b>Источник в кадре</b>C. Hammond, «Time Warped», 2012.</div><div class="box cap"><b>Подпись</b>Вечер не исчезает, он не запоминается. Тест: назови три вещи, которые сделал вчера после работы. #почемумытак #время #вечер #телефон #привычки</div><div class="box sober"><b>Трезво</b>Хаммонд популяризатор, а не автор исследования. Найди в её книге первоисточник «парадокса отпуска» и подпиши его. Моя история здесь не нужна вовсе, и для ролика на «формулирование проблемы» это правильно.</div></div></details>
+<details class="sc" data-s="Хаузел"><summary><span class="big">7</span><span class="head"><b>Тебя замечают вдвое реже, чем кажется</b><q>В 2000 году студентов заставили надеть позорную футболку.</q><span class="chips"><span class="chip c-grey">Нед. 3, Пн</span><span class="chip c-violet">Хаузел</span><span class="chip c-blue">Закрытие страхов</span><span class="chip c-amber">есть [?]</span></span></span><span class="chev">▾</span></summary><div class="in"><div class="pass"><div><b>Задача зрителя</b>не начинает (зал, блог, курс), потому что «что скажут»</div><div><b>Унесёт</b>знание, что замечают примерно вдвое реже, чем кажется, и разрешение начать</div><div><b>Почему перешлют</b>«вот, а ты боялся»</div><div><b>Тест «без Саши»</b>✓</div><div><b>Сегмент / ступень</b>С2, С3 · Закрытие страхов</div></div><p class="meta"><b>Подача:</b> Хаузел: начинается с короткой истории из реальности (эксперимента), спокойный вывод, «вот что из этого следует для нас».<br>~50 сек · <b>Кадр:</b> спокойно в камеру, перебивка: человек в яркой футболке в аудитории (сток или ИИ) · <b>На экране:</b> «50% → 25%».</p><div class="blk"><div><em>Хук</em><span>«В 2000 году студентов заставили надеть позорную футболку».</span></div><div><em>Зона удержания</em><span>«И это эксперимент про тебя».</span></div><div><em>Блок 1</em><span>«Психолог Томас Гилович попросил студентов Корнелла надеть футболку с лицом певца, которого их сверстники считали стыдным. И зайти в аудиторию, где сидят другие».</span></div><div><em>Зацепка 1</em><span>«Потом их спросили: как думаешь, сколько людей заметили?»</span></div><div><em>Блок 2</em><span>«Они отвечали: примерно половина. На самом деле заметили около четверти. Вдвое меньше. Гилович назвал это эффектом прожектора: нам кажется, что на нас светит прожектор. А все стоят в своём».</span></div><div><em>Зацепка 2</em><span>«Что из этого следует?»</span></div><div><em>Блок 3</em><span>«Я откладывал этот блог <span class="q">[?]</span>. Боялся, что знакомые увидят. После первых роликов написали <span class="q">[?]</span> человек. Большинство не заметили вовсе».</span></div><div><em>Заключение</em><span>«Если ты не начинаешь из-за &quot;что скажут&quot; — скажут меньше, чем ты думаешь. И забудут быстрее».</span></div><div><em>CTA сейчас</em><span>«Что ты откладываешь из-за чужого взгляда? Напиши, без имён». <b>С лид-магнитом:</b> «Напиши &quot;старт&quot;, пришлю план первой недели».</span></div></div><div class="box src"><b>Источник в кадре</b>T. Gilovich, V. H. Medvec, K. Savitsky, «The spotlight effect in social judgment», JPSP, 2000.</div><div class="box need"><b>Нужно от тебя</b>сколько ты откладывал блог и сколько знакомых отреагировали <span class="q">[?]</span>. Если цифр нет, блок 3 вырезается без потерь.</div><div class="box cap"><b>Подпись</b>Нам кажется, что все смотрят. В эксперименте замечали вдвое реже, чем люди думали. Эффект прожектора. #почемумытак #страх #саморазвитие #психология #началоново</div><div class="box sober"><b>Трезво</b>Ролик стоит в неделе 3 специально: это ступень «закрытие страхов», её смотрят люди, которые уже узнали тебя. Новому зрителю он тоже полезен, но подписку приносит хуже, чем ролики 1 и 6.</div></div></details>
+</div>
+</section>
+
+<section id="stili">
+  <div class="sh"><h2>Стили авторов</h2><p>Берём приёмы, а не тексты. Стиль — упаковка, польза выбирается раньше.</p></div>
+  <div class="grid g2">
+    <div class="card"><h3>Чак Паланик · основной</h3><ul class="clean"><li>Короткие рубленые фразы</li><li>Рефрен 2–3 раза: «Посчитай.»</li><li>Второе лицо, настоящее время</li><li>«Мусорные» бытовые детали</li><li>Сухой факт посреди сцены</li><li>«Обожжённая» фраза: «Воля спит дольше тебя»</li><li>Кольцо: финал повторяет начало</li></ul></div>
+    <div class="card" style="margin-top:0"><h3>Где Паланик против тебя</h3><ul class="clean"><li><b>Мрачность.</b> Берём ритм, не жесть: шок режет показы и отпугивает 30+.</li><li><b>Обвинение.</b> «Ты» легко звучит как «сам виноват». Всегда выход в конце.</li><li><b>Подача.</b> Рубленый текст требует актёрской паузы. Снимай голосом поверх перебивок.</li><li><b>Усталость.</b> Не чаще 1–2 раз в неделю.</li></ul></div>
+    <div class="card" style="margin-top:0"><h3>Джеймс Клир · инструкция</h3><p style="margin:0;color:var(--muted)">Одна идея, шаги по номерам, «почему работает именно этот шаг», финальная формула. Ролики сохраняют. Риск: скучно со слабым хуком.</p></div>
+    <div class="card" style="margin-top:0"><h3>Марк Мэнсон · спор</h3><p style="margin:0;color:var(--muted)">«Неприятная правда», контринтуитивный тезис, прямота. Комментарии и споры. Риск: дерзость не твой голос, и она притянет подколы.</p></div>
+    <div class="card" style="margin-top:0"><h3>Морган Хаузел · притча</h3><p style="margin:0;color:var(--muted)">Короткая реальная история, затем спокойный вывод «что это значит для нас». Ближе всех к твоему тону. Риск: долгий разгон, история должна уложиться в 15 секунд.</p></div>
+    <div class="card" style="margin-top:0"><h3>Распределение в партии</h3><p style="margin:0;color:var(--muted)">Паланик — 1, 3, 6 · Клир — 2, 5 · Мэнсон — 4 · Хаузел — 7. Паланики разнесены через ролик.</p></div>
+  </div>
+  <div class="sh" style="margin-top:22px"><h2 style="font-size:19px">Одна тема в 4 стилях</h2><p>«Сколько дней ты отдаёшь экрану». Польза одна, упаковка разная. Прочитай вслух.</p></div>
+  <div id="four"><details class="sc" data-v="Паланик"><summary><span class="big" style="font-size:14px">Па</span><span class="head"><b>Паланик</b><q>Пять часов в день. Это не много. Так живут все.</q></span><span class="chev">▾</span></summary><div class="in"><div class="box quote" style="background:var(--card-2);margin-top:0"><p>Пять часов в день. Это не много. Так живут все.</p><p>Пять часов — это семьдесят шесть дней в году. Два с половиной месяца. Лицом в экран.</p><p>Посчитай. Экранное время. Умножь на триста шестьдесят пять. Раздели на двадцать четыре. Это дни. Твои дни.</p><p>Я посчитал своё. Онлайн-игры, четыре года, с семи до полуночи. Девять тысяч часов. Год, от которого я помню загрузочный экран.</p><p>Цифра не стыдит. Она лежит перед тобой, как чек, который ты не заказывал.</p><p>Посчитай. Просто посчитай.</p></div></div></details><details class="sc" data-v="Клир"><summary><span class="big" style="font-size:14px">Кл</span><span class="head"><b>Клир</b><q>Есть простой способ понять, сколько времени у тебя забирает телефон. Не в часах, а в днях.</q></span><span class="chev">▾</span></summary><div class="in"><div class="box quote" style="background:var(--card-2);margin-top:0"><p>Есть простой способ понять, сколько времени у тебя забирает телефон. Не в часах, а в днях.</p><p>Шаг первый: открой экранное время, возьми среднее за неделю. Шаг второй: умножь на 365. Шаг третий: раздели на 24.</p><p>Почему в днях? Часы мы не чувствуем. А «семьдесят шесть дней в году» мозг понимает сразу.</p><p>Я сделал это со своими онлайн-играми: девять тысяч часов за четыре года, больше года жизни.</p><p>Ты не можешь изменить то, что не измерил. Измерь сегодня.</p></div></div></details><details class="sc" data-v="Мэнсон"><summary><span class="big" style="font-size:14px">Мэ</span><span class="head"><b>Мэнсон</b><q>Неприятная правда: у тебя есть время. Ты его просто не считаешь.</q></span><span class="chev">▾</span></summary><div class="in"><div class="box quote" style="background:var(--card-2);margin-top:0"><p>Неприятная правда: у тебя есть время. Ты его просто не считаешь.</p><p>«Мне некогда» говорят люди, у которых пять часов экрана в день. Это семьдесят шесть дней в году. Два с половиной месяца отпуска, проведённых в чужих сторис.</p><p>Я не лучше. Я четыре года играл с семи до полуночи. Девять тысяч часов. Год.</p><p>Я не говорю «выбрось телефон». Я говорю: перестань врать себе, что времени нет. Посчитай — и потом решай, на что его тратить.</p></div></div></details><details class="sc" data-v="Хаузел"><summary><span class="big" style="font-size:14px">Ха</span><span class="head"><b>Хаузел</b><q>Когда я посчитал свои онлайн-игры, вышло девять тысяч часов. Четыре года, по вечерам. Больше года жизни.</q></span><span class="chev">▾</span></summary><div class="in"><div class="box quote" style="background:var(--card-2);margin-top:0"><p>Когда я посчитал свои онлайн-игры, вышло девять тысяч часов. Четыре года, по вечерам. Больше года жизни.</p><p>Интересно не это. Интересно, что за все эти годы мне ни разу не казалось, что я трачу много. Каждый вечер был «ну пару часов».</p><p>Так устроено почти всё, что съедает время: ни один день не выглядит потерей. Потерей выглядит только сумма.</p><p>Поэтому полезно иногда складывать. Экранное время × 365 ÷ 24. Это твои дни. Не чтобы ругать себя. Чтобы видеть сумму, а не вечер.</p></div></div></details></div>
+</section>
+
+<section id="nedelya">
+  <div class="sh"><h2>Неделя</h2><p>День / формат / тема / хук, как в твоём референсе. Ниже план партии 03.</p></div>
+  <div class="grid g4" style="margin-bottom:12px">
+    <div class="fstep"><div class="time">Пн · рилс</div><b>Ступени 1–2</b><span>Новые зрители: цифра или сцена</span></div>
+    <div class="fstep"><div class="time">Ср · рилс</div><b>Ступени 3–5</b><span>Переворот, механика</span></div>
+    <div class="fstep"><div class="time">Пт · рилс</div><b>Ступени 6–7</b><span>Как решается, страхи</span></div>
+    <div class="fstep"><div class="time">Вс · со 2-го мес.</div><b>Карусель</b><span>Лучший ролик недели в слайдах</span></div>
+  </div>
+  <div class="list"><div class="row"><span class="num">1</span><div class="body"><div class="t">Сколько дней в году ты отдаёшь экрану</div><div class="s">Нед. 1, Пн · рилс · Узнавание · С1</div></div><div class="end"><span class="chip c-violet">Паланик</span></div></div><div class="row"><span class="num">2</span><div class="body"><div class="t">Узнай свой хронотип за одни выходные</div><div class="s">Нед. 1, Ср · рилс · Переворот рамки · С1, С2</div></div><div class="end"><span class="chip c-violet">Клир</span></div></div><div class="row"><span class="num">3</span><div class="body"><div class="t">Телефон утром: убери сигнал, а не силу воли</div><div class="s">Нед. 1, Пт · рилс · Механика · С1</div></div><div class="end"><span class="chip c-violet">Паланик</span></div></div><div class="row"><span class="num">4</span><div class="body"><div class="t">Почему бросаешь на третьей неделе и правило двух пропусков</div><div class="s">Нед. 2, Пн · рилс · Если не решить → как решается · С1, С2</div></div><div class="end"><span class="chip c-violet">Мэнсон</span></div></div><div class="row"><span class="num">5</span><div class="body"><div class="t">Разгрузить голову перед сном за 5 минут</div><div class="s">Нед. 2, Ср · рилс · Как решается · С1, С3</div></div><div class="end"><span class="chip c-violet">Клир</span></div></div><div class="row"><span class="num">6</span><div class="body"><div class="t">Куда исчезает вечер</div><div class="s">Нед. 2, Пт · рилс · Формулирование проблемы · С1</div></div><div class="end"><span class="chip c-violet">Паланик</span></div></div><div class="row"><span class="num">7</span><div class="body"><div class="t">Тебя замечают вдвое реже, чем кажется</div><div class="s">Нед. 3, Пн · рилс · Закрытие страхов · С2, С3</div></div><div class="end"><span class="chip c-violet">Хаузел</span></div></div></div>
+</section>
+
+<section id="referensy">
+  <div class="sh"><h2>Референсы</h2><p>Разбор залетевших роликов в нише.</p></div>
+  <div class="list">
+    <div class="row"><span class="num">1</span><div class="body"><div class="t">Раз в неделю ты сохраняешь 5–10 залетевших роликов</div><div class="s">Запись через reels-recorder (<a href="zapis-reels.html">инструкция</a>) или ссылка плюс просмотры, выписанные вручную</div></div></div>
+    <div class="row"><span class="num">2</span><div class="body"><div class="t">Кладёшь в папку referensy/</div><div class="s">Одной папкой на неделю</div></div></div>
+    <div class="row"><span class="num">3</span><div class="body"><div class="t">Я разбираю</div><div class="s">Хук, структура, какую боль задевает, на какой ступени лестницы. На выходе 5 тем в карту контента.</div></div></div>
+  </div>
+</section>
+
+<section id="ocenka">
+  <div class="sh"><h2>Что подходит из твоих скринов</h2><p>Честная оценка четырёх референсов для старта.</p></div>
+  <div class="list">
+    <div class="verdict"><span class="chip c-green" style="height:fit-content">берём</span><div class="body"><b>Лестница внимания × сегменты</b><p>Стала каркасом карты контента. Но ступени 8–10 («почему мы лучшие», «вход в воронку») на старте не работают, а «решать платно» к тебе не относится.</p></div></div>
+    <div class="verdict"><span class="chip c-green" style="height:fit-content">берём</span><div class="body"><b>Формат из 9 блоков</b><p>Стал форматом партии 03, но только вместе с паспортом ценности. Сам по себе он даёт ритм, а не пользу: так получилась первая партия. CTA с лид-магнитом пока заменяем на «сейчас».</p></div></div>
+    <div class="verdict"><span class="chip c-green" style="height:fit-content">берём</span><div class="body"><b>Недельная таблица «день / формат / тема / хук»</b><p>Подходит. Форматы на старте только рилс, карусель со 2-го месяца. Посты не берём: новому аккаунту они почти не дают охвата.</p></div></div>
+    <div class="verdict"><span class="chip c-red" style="height:fit-content">не так</span><div class="body"><b>Задача по расписанию «каждое утро находи залетевшие ролики»</b><p>Буквально не сработает: я не захожу в Instagram и не вижу чужую статистику. Ежедневный «отчёт о трендах» был бы выдумкой. Рабочая версия — раз в неделю ты кидаешь ролики, я разбираю.</p></div></div>
+  </div>
+</section>
+
+<section id="granitsy">
+  <div class="sh"><h2>Границы</h2></div>
+  <div class="card">
+    <ul class="clean">
+      <li>Место жизни не называем. Вьетнам, пальмы, узнаваемые места — нет.</li>
+      <li>IT только как «думал, что не для меня, но увидел возможность».</li>
+      <li>Бренды и приложения не называем. Родители без видео, жена — с её согласия.</li>
+      <li>Без тяжёлых тем и диагнозов, слово «депрессия» не используем.</li>
+      <li>Шок-контент из стиля Паланика не берём.</li>
+      <li>Деньги тихо, только в «Куда я иду».</li>
+    </ul>
+    <div class="tags" style="margin-top:12px"><span class="chip c-red">политика</span><span class="chip c-red">Россия как тема</span><span class="chip c-red">эмиграция</span><span class="chip c-red">Украина</span><span class="chip c-red">религия</span><span class="chip c-red">гендерные споры</span><span class="chip c-red">дети</span><span class="chip c-red">болезни</span><span class="chip c-red">крипта</span><span class="chip c-red">азарт</span></div>
+  </div>
+</section>
+
+<section id="tsifry">
+  <div class="sh"><h2>Цифры</h2><p>Одна пойманная нестыковка обнуляет фишку «проверил».</p></div>
+  <div class="list">
+    <div class="row"><div class="body"><div class="t">Онлайн-игры</div><div class="s">будни 19:00–00:00, выходные целиком; «бросил онлайн-игры», не «игры»</div></div><div class="end"><span class="chip c-blue">~9 000 ч за 4 года</span></div></div>
+    <div class="row"><div class="body"><div class="t">Учёба программированию</div><div class="s">час в день вечером</div></div><div class="end"><span class="chip c-blue">~600 ч за год</span></div></div>
+    <div class="row"><div class="body"><div class="t">Английский</div><div class="s">в обед, 4 раза в неделю</div></div><div class="end"><span class="chip c-blue">7-й месяц</span></div></div>
+    <div class="row"><div class="body"><div class="t">Подъём</div><div class="s">сова</div></div><div class="end"><span class="chip c-blue">7:30</span></div></div>
+    <div class="row"><div class="body"><div class="t">Экранное время</div><div class="s">в ответах «5–6 часов, может, больше», нужен скрин</div></div><div class="end"><span class="chip c-amber">[?]</span></div></div>
+  </div>
+</section>
+
+<section id="trezvo">
+  <div class="sh"><h2>Трезво</h2></div>
+  <div class="list">
+    <div class="issue"><span class="lvl" style="background:var(--red)"></span><div><b>Паланик — сильный выбор, но опасный</b><p>Его ритм отлично ложится на субтитры и выделит тебя среди спокойных научпоп-авторов. Но если перегнуть, тон станет мрачным и обвиняющим, а это против бренда «ровесник без сам виноват». Поэтому максимум 1–2 ролика в неделю и всегда выход в конце.</p></div></div>
+    <div class="issue"><span class="lvl" style="background:var(--red)"></span><div><b>Источники подобраны по памяти</b><p>Все работы реальные, но пороги хронотипа (ролик 2) и «парадокс отпуска» (ролик 6) нужно сверить с первоисточником перед съёмкой.</p></div></div>
+    <div class="issue"><span class="lvl" style="background:var(--amber)"></span><div><b>Стиль Паланика требует подачи</b><p>Рубленый текст, прочитанный ровно, звучит как зачитка. Снимай такие ролики голосом поверх перебивок, если в камеру пока 7 из 10.</p></div></div>
+    <div class="issue"><span class="lvl" style="background:var(--amber)"></span><div><b>Ролик 3 обязывает начать эксперимент</b><p>«Я начинаю завтра» — обещание. Не готов — убери фразу.</p></div></div>
+    <div class="issue"><span class="lvl" style="background:var(--muted)"></span><div><b>Нет лид-магнита</b><p>У каждого ролика есть второй CTA под «План на 7 дней без залипания». Сделать его к 3-му месяцу, иначе залёты уйдут в пустоту.</p></div></div>
+  </div>
+</section>
+
+<section id="dalshe">
+  <div class="sh"><h2>Что дальше</h2></div>
+  <div class="list">
+    <div class="row"><span class="num">1</span><div class="body"><div class="t">Прочитай «одну тему в 4 стилях» вслух</div><div class="s">Скажи, какие стили звучат как ты. Под них перепишу следующие партии.</div></div></div>
+    <div class="row"><span class="num">2</span><div class="body"><div class="t">Сними пачкой 1, 2 и 3</div><div class="s">Они готовы. Экранное время для ролика 1 покажи, если не против.</div></div></div>
+    <div class="row"><span class="num">3</span><div class="body"><div class="t">Скинь 5–10 залетевших роликов</div><div class="s">Разберу и дополню карту контента.</div></div></div>
+    <div class="row"><span class="num">4</span><div class="body"><div class="t">Партия 04</div><div class="s">Заполнит столбцы С2 и С3 карты.</div></div></div>
+  </div>
+</section>
+
+</main>
+<footer class="wrap">Файлы: README.md, partiya-03.md, stili-avtorov.md, idei-put-zritelya.md; архив: partiya-01.md, partiya-02.md, varianty-syuzhetov.md. Разделы «Трезво» — моя оценка.</footer>
+<button class="fab" type="button" id="themebtn" aria-label="Сменить тему">◐</button>
+<script>
+document.getElementById("sseg").addEventListener("click",function(e){
+  var b=e.target.closest("button"); if(!b) return;
+  this.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false");});
+  var v=b.dataset.s;
+  document.querySelectorAll("#scripts details").forEach(function(d){d.classList.toggle("hidden", v!=="all" && d.dataset.s!==v);});
+});
+var links=[].slice.call(document.querySelectorAll(".tabs a"));
+if("IntersectionObserver" in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){links.forEach(function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+en.target.id);});}});},{rootMargin:"-45% 0px -50% 0px"});
+  document.querySelectorAll("main section").forEach(function(s){io.observe(s);});
+}
+var root=document.documentElement, btn=document.getElementById("themebtn");
+try{var sv=localStorage.getItem("kz-theme"); if(sv) root.setAttribute("data-theme",sv);}catch(e){}
+btn.addEventListener("click",function(){
+  var cur=root.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+  var nx=cur==="dark"?"light":"dark"; root.setAttribute("data-theme",nx);
+  try{localStorage.setItem("kz-theme",nx);}catch(e){}
+});
+</script>
+</body>
+</html>
