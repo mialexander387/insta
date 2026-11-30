@@ -19,6 +19,7 @@
 
 - Денежная ниша «32 → пенсия в 40» в архиве: не предлагай её темы и не бери материалы из папок архива (`arhiv/`, `export/`, `instagram-strategy/`, `kontent-zavod/partiya-01.md`, `upakovka-profilya/arhiv/`, `obsidian-lichnyi-brend/99 Архив/`, `skills/_arhiv/`), если я сам не попрошу.
 - Это отдельный проект. Не переносить сюда факты из проектов «ЮЯ / Juliia Chu», «Ника» и других, и обратно.
+- Завод: база в `instagram-proekt/kontent-zavod/zavod/`, команда `/zavod` (сводка, план, ролик, упаковка, цифры).
 - Сценарии пишет скилл `reels-scenarist`, живость текста проверяет `zhivoy-tekst-ru` (оба в `.claude/skills/`). Исходные копии для загрузки в claude.ai лежат в `instagram-proekt/skills/`.
 
 ## Анализ видео — только на GeForce
