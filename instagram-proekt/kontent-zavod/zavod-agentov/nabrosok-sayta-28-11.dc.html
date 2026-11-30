@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Контент Завод — YouTube с нуля</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#ffffff}
+a{color:#111111}a:hover{color:#444444}
+</style>
+</helmet>
+<div style="width: 100%; background: #ffffff; color: #111111; font-family: Inter, system-ui, sans-serif; font-size: 17px; line-height: 1.6">
+
+<header style="max-width: 1240px; margin: 0 auto; padding: 24px clamp(16px, 4vw, 32px); display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap">
+<div style="font-family: Oswald, Inter, sans-serif; font-weight: 700; font-size: 24px; text-transform: uppercase; letter-spacing: 0.01em">Контент Завод</div>
+<nav style="display: flex; gap: 20px; flex-wrap: wrap; font-size: 15px; font-weight: 500">
+<a href="#team" style="text-decoration: none; min-height: 44px; display: inline-flex; align-items: center">Команда</a>
+<a href="#pipeline" style="text-decoration: none; min-height: 44px; display: inline-flex; align-items: center">Конвейер</a>
+<a href="#roles" style="text-decoration: none; min-height: 44px; display: inline-flex; align-items: center">Зоны ответственности</a>
+<a href="#base" style="text-decoration: none; min-height: 44px; display: inline-flex; align-items: center">База</a>
+<a href="#week" style="text-decoration: none; min-height: 44px; display: inline-flex; align-items: center">Неделя</a>
+</nav>
+</header>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: clamp(40px, 7vw, 96px) clamp(16px, 4vw, 32px) clamp(48px, 7vw, 88px)">
+<div style="font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: {{accent}}">YouTube с полного нуля</div>
+<h1 style="margin: 16px 0 0; max-width: 14ch; font-family: Oswald, Inter, sans-serif; font-weight: 700; font-size: clamp(48px, 7.5vw, 112px); line-height: 0.98; text-transform: uppercase; letter-spacing: -0.01em">Завод, который сам ищет темы и готовит ролики</h1>
+<p style="margin: 28px 0 0; max-width: 60ch; font-size: clamp(17px, 1.4vw, 20px); color: #4a4a4a">Агенты работают по расписанию: каждое утро разбирают ролики конкурентов, которые выстрелили, раз в неделю собирают план и упаковку, а потом доводят каждый ролик до публикации. За вами съёмка и пять коротких решений.</p>
+<div style="margin-top: 36px; display: flex; flex-wrap: wrap; gap: 12px">
+<div style="padding: 12px 18px; border-radius: 12px; background: #f1f2f4; font-size: 15px"><b>Темп:</b> 1 длинный + 2–3 вертикальных в неделю</div>
+<div style="padding: 12px 18px; border-radius: 12px; background: #f1f2f4; font-size: 15px"><b>Ниша:</b> честный ученик читает английские книги вслух</div>
+<div style="padding: 12px 18px; border-radius: 12px; background: #fff3b0; font-size: 15px"><b>Руками:</b> съёмка + 5 решений по минуте</div>
+</div>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 32px) clamp(56px, 8vw, 96px)">
+<h2 style="margin: 0; font-family: Oswald, Inter, sans-serif; font-weight: 700; font-size: clamp(30px, 3.6vw, 48px); line-height: 1.05; text-transform: uppercase">Чему научили чужие заводы</h2>
+<p style="margin: 14px 0 0; max-width: 62ch; color: #4a4a4a">Каналы, которые агенты вели полностью сами, набрали 22 и 29 подписчиков за 3 и 6 недель. Растут те, где человек в кадре, а агенты помогают с разведкой, упаковкой и проверкой. Отсюда пять правил завода:</p>
+<div style="margin-top: 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px">
+<div style="padding: 20px; border-radius: 14px; border: 2px solid #111111"><div style="font-family: Oswald, Inter, sans-serif; font-weight: 700; font-size: 28px; line-height: 1; color: {{accent}}">01</div><div style="margin-top: 10px; font-weight: 700">Меньше агентов</div><div style="margin-top: 4px; font-size: 14px; line-height: 1.45; color: #4a4a4a">9 ролей на старте, остальные включаются после 10-го ролика</div></div>
+<div style="padding: 20px; border-radius: 14px; border: 2px solid #111111"><div style="font-family: Oswald, Inter, sans-serif; font-weight: 700; font-size: 28px; line-height: 1; color: {{accent}}">02</div><div style="margin-top: 10px; font-weight: 700">Критик не переписывает</div><div style="margin-top: 4px; font-size: 14px; line-height: 1.45; color: #4a4a4a">Редактор ищет ошибки и повторы, правки делает автор, один раунд</div></div>
+<div style="padding: 20px; border-radius: 14px; border: 2px solid #111111"><div style="font-family: Oswald, Inter, sans-serif; font-weight: 700; font-size: 28px; line-height: 1; color: {{accent}}">03</div><div style="margin-top: 10px; font-weight: 700">Упаковка до съёмки</div><div style="margin-top: 4px; font-size: 14px; line-height: 1.45; color: #4a4a4a">Название и обложку придумываем вместе с темой, а не после монтажа</div></div>
+<div style="padding: 20px; border-radius: 14px; border: 2px solid #111111"><div style="font-family: Oswald, Inter, sans-serif; font-weight: 700; font-size: 28px; line-height: 1; color: {{accent}}">04</div><div style="margin-top: 10px; font-weight: 700">Свой угол в каждом выпуске</div><div style="margin-top: 4px; font-size: 14px; line-height: 1.45; color: #4a4a4a">Одинаковые выпуски YouTube снимает с монетизации, ИИ-помощь за кадром разрешена</div></div>
+<div style="padding: 20px; border-radius: 14px; border: 2px solid #111111"><div style="font-family: Oswald, Inter, sans-serif; font-weight: 700; font-size: 28px; line-height: 1; color: {{accent}}">05</div><div style="margin-top: 10px; font-weight: 700">Выводы после 10 роликов</div><div style="margin-top: 4px; font-size: 14px; line-height: 1.45; color: #4a4a4a">Первый ролик нового канала в среднем набирает около 180 просмотров за месяц — это нормально</div></div>
+</div>
+</section>
+
+<section id="team" style="background: #f7f7f8; padding: clamp(56px, 8vw, 112px) 0">
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 32px)">
+<h2 style="margin: 0; font-family: Oswald, Inter, sans-serif; font-weight: 700; font-size: clamp(36px, 4.6vw, 64px); line-height: 1; text-transform: uppercase">Команда</h2>
+<p style="margin: 16px 0 0; max-width: 60ch; color: #4a4a4a">Чёрный значок — агент из вашего набора. Синий — новый агент, его нужно дописать на основе существующих.</p>
+
+<div style="margin-top: 48px; display: flex; flex-wrap: wrap; align-items: center; gap: 0">
+<div style="flex: 1 1 280px; max-width: 460px; display: flex; align-items: center; gap: 16px; padding: 20px 24px; border-radius: 18px; background: #fff3b0">
+<div style="width: 64px; height: 64px; flex: none; border-radius: 999px; background: #111111; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 4-6 8-6s8 2 8 6"></path></svg></div>
+<div><div style="font-family: Oswald, Inter, sans-serif; font-weight: 700; font-size: 32px; line-height: 1; text-transform: uppercase">Вы</div><div style="margin-top: 6px; font-size: 14px; line-height: 1.4; color: #3d3d3d">снимаете и принимаете 5 решений: темы, сценарий, обложка, финал, новые конкуренты</div></div>
+</div>
+<div style="flex: 0 1 48px; min-width: 24px; height: 2px; background: #111111"></div>
+<div style="flex: 1 1 280px; max-width: 460px; display: flex; align-items: center; gap: 16px; padding: 20px 24px; border-radius: 18px; background: #111111; color: #ffffff">
+<div style="width: 64px; height: 64px; flex: none; border-radius: 999px; background: {{accent}}; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4h11l-2 4 2 4H5"></path></svg></div>
+<div><div style="font-family: Oswald, Inter, sans-serif; font-weight: 700; font-size: 32px; line-height: 1; text-transform: uppercase; color: #ffe066">Директор</div><div style="margin-top: 6px; font-size: 14px; line-height: 1.4; color: #d4d4d8">запускает конвейер, следит за базой, вечером присылает сводку</div></div>
+</div>
+</div>
+
+<div style="margin-top: 32px; margin-left: 24px; padding-left: 0; border-left: 2px solid #111111; display: flex; flex-direction: column; gap: 40px; padding-bottom: 8px">
+
+<div>
+<div style="display: flex; align-items: center">
+<div style="width: 24px; height: 2px; background: #111111; flex: none"></div>
+<div style="display: inline-flex; align-items: baseline; gap: 12px; flex-wrap: wrap; padding: 10px 20px; border-radius: 14px; background: #111111; color: #ffffff"><span style="font-family: Oswald, Inter, sans-serif; font-weight: 700; font-size: 26px; line-height: 1; text-transform: uppercase; color: #ffe066">YouTube</span><span style="font-size: 14px; font-weight: 500">1 длинный + 2–3 вертикальных в неделю</span></div>
+</div>
+<div style="margin: 20px 0 0 24px; display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 12px">
+
+<div style="background: #ffffff; border-radius: 16px; padding: 20px 12px 16px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center">
+<div style="width: 56px; height: 56px; border-radius: 999px; background: {{accent}}; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><path d="M12 12l6-6"></path></svg></div>
+<div style="font-family: Oswald, Inter, sans-serif; font-weight: 600; font-size: 19px; line-height: 1.1; text-transform: uppercase">Скаут</div>
+<div style="font-size: 13px; line-height: 1.35; color: #555555">находит новых конкурентов</div>
+</div>
+
+<div style="background: #ffffff; border-radius: 16px; padding: 20px 12px 16px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center">
+<div style="width: 56px; height: 56px; border-radius: 999px; background: #111111; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M15.5 15.5L21 21"></path></svg></div>
+<div style="font-family: Oswald, Inter, sans-serif; font-weight: 600; font-size: 19px; line-height: 1.1; text-transform: uppercase">Ресерчер</div>
+<div style="font-size: 13px; line-height: 1.35; color: #555555">разбирает их новые ролики</div>
+</div>
+
+<div style="background: #ffffff; border-radius: 16px; padding: 20px 12px 16px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center">
+<div style="width: 56px; height: 56px; border-radius: 999px; background: {{accent}}; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg></div>
+<div style="font-family: Oswald, Inter, sans-serif; font-weight: 600; font-size: 19px; line-height: 1.1; text-transform: uppercase">Стратег</div>
+<div style="font-size: 13px; line-height: 1.35; color: #555555">собирает контент-план</div>
+</div>
+
+<div style="background: #ffffff; border-radius: 16px; padding: 20px 12px 16px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center">
+<div style="width: 56px; height: 56px; border-radius: 999px; background: #111111; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16l-1 4z"></path></svg></div>
+<div style="font-family: Oswald, Inter, sans-serif; font-weight: 600; font-size: 19px; line-height: 1.1; text-transform: uppercase">Сценарист</div>
+<div style="font-size: 13px; line-height: 1.35; color: #555555">5 хуков и угол выпуска</div>
+</div>
+
+<div style="background: #ffffff; border-radius: 16px; padding: 20px 12px 16px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center">
+<div style="width: 56px; height: 56px; border-radius: 999px; background: {{accent}}; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"></path><path d="M8.5 12l2.5 2.5 4.5-5"></path></svg></div>
+<div style="font-family: Oswald, Inter, sans-serif; font-weight: 600; font-size: 19px; line-height: 1.1; text-transform: uppercase">Редактор</div>
+<div style="font-size: 13px; line-height: 1.35; color: #555555">проверяет, не переписывает</div>
+</div>
+
+<div style="background: #ffffff; border-radius: 16px; padding: 20px 12px 16px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center">
+<div style="width: 56px; height: 56px; border-radius: 999px; background: #111111; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle><path d="M8.5 7.5L20 18M8.5 16.5L20 6"></path></svg></div>
+<div style="font-family: Oswald, Inter, sans-serif; font-weight: 600; font-size: 19px; line-height: 1.1; text-transform: uppercase">Монтажёр</div>
+<div style="font-size: 13px; line-height: 1.35; color: #555555">монтаж и вертикалки</div>
+</div>
+
+<div style="background: #ffffff; border-radius: 16px; padding: 20px 12px 16px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center">
+<div style="width: 56px; height: 56px; border-radius: 999px; background: {{accent}}; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><circle cx="9" cy="10" r="2"></circle><path d="M21 17l-5-5-9 8"></path></svg></div>
+<div style="font-family: Oswald, Inter, sans-serif; font-weight: 600; font-size: 19px; line-height: 1.1; text-transform: uppercase">Упаковщик</div>
+<div style="font-size: 13px; line-height: 1.35; color: #555555">заголовок, обложка, описание</div>
+</div>
+
+<div style="background: #ffffff; border-radius: 16px; padding: 20px 12px 16px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center">
+<div style="width: 56px; height: 56px; border-radius: 999px; background: #111111; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"></path></svg></div>
+<div style="font-family: Oswald, Inter, sans-serif; font-weight: 600; font-size: 19px; line-height: 1.1; text-transform: uppercase">Копирайтер</div>
+<div style="font-size: 13px; line-height: 1.35; color: #555555">посты и подписи</div>
+</div>
+
+<div style="background: #ffffff; border-radius: 16px; padding: 20px 12px 16px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center">
+<div style="width: 56px; height: 56px; border-radius: 999px; background: {{accent}}; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20V12M12 20V5M19 20v-9"></path></svg></div>
+<div style="font-family: Oswald, Inter, sans-serif; font-weight: 600; font-size: 19px; line-height: 1.1; text-transform: uppercase">Аналитик</div>
+<div style="font-size: 13px; line-height: 1.35; color: #555555">что сработало</div>
+</div>
+
+</div>
+</div>
+
+<div>
+<div style="display: flex; align-items: center">
+<div style="width: 24px; height: 2px; background: #111111; flex: none"></div>
+<div style="display: inline-flex; align-items: baseline; gap: 12px; flex-wrap: wrap; padding: 10px 20px; border-radius: 14px; background: #111111; color: #ffffff"><span style="font-family: Oswald, Inter, sans-serif; font-weight: 700; font-size: 26px; line-height: 1; text-transform: uppercase; color: #ffe066">Общие</span><span style="font-size: 14px; font-weight: 500">на весь завод</span></div>
+</div>
+<div style="margin: 20px 0 0 24px; display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 12px; max-width: 320px">
+
+<div style="background: #ffffff; border-radius: 16px; padding: 20px 12px 16px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center">
+<div style="width: 56px; height: 56px; border-radius: 999px; background: #111111; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 14-5l2 2M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2M4 20v-5h5"></path></svg></div>
+<div style="font-family: Oswald, Inter, sans-serif; font-weight: 600; font-size: 19px; line-height: 1.1; text-transform: uppercase">Автоматизатор</div>
+<div style="font-size: 13px; line-height: 1.35; color: #555555">расписание, логи, токены</div>
+</div>
+
+</div>
+</div>
+
+<div>
+<div style="display: flex; align-items: center">
+<div style="width: 24px; height: 2px; background: #111111; flex: none"></div>
+<div style="display: inline-flex; align-items: baseline; gap: 12px; flex-wrap: wrap; padding: 10px 20px; border-radius: 14px; border: 2px dashed #8a8f98; color: #555555"><span style="font-family: Oswald, Inter, sans-serif; font-weight: 700; font-size: 26px; line-height: 1; text-transform: uppercase">Позже</span><span style="font-size: 14px; font-weight: 500">когда YouTube заработает</span></div>
+</div>
+<div style="margin: 16px 0 0 24px; display: flex; flex-wrap: wrap; gap: 10px">
+<div style="padding: 8px 16px; border: 1.5px dashed #b3b6bd; border-radius: 999px; font-size: 14px; color: #4a4a4a">Техспец — Telegram-кнопки «утвердить» после 10-го ролика</div>
+<div style="padding: 8px 16px; border: 1.5px dashed #b3b6bd; border-radius: 999px; font-size: 14px; color: #4a4a4a">Ассистент — голосовые в идеи</div>
+<div style="padding: 8px 16px; border: 1.5px dashed #b3b6bd; border-radius: 999px; font-size: 14px; color: #4a4a4a">Instagram — рилсы из вертикалок</div>
+<div style="padding: 8px 16px; border: 1.5px dashed #b3b6bd; border-radius: 999px; font-size: 14px; color: #4a4a4a">Telegram-канал</div>
+<div style="padding: 8px 16px; border: 1.5px dashed #b3b6bd; border-radius: 999px; font-size: 14px; color: #4a4a4a">Маркетолог и Продажник — когда появится продукт</div>
+<div style="padding: 8px 16px; border: 1.5px dashed #b3b6bd; border-radius: 999px; font-size: 14px; color: #4a4a4a">Дизайнер — страница канала</div>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<section id="pipeline" style="padding: clamp(56px, 8vw, 112px) 0">
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 32px)">
+<h2 style="margin: 0; font-family: Oswald, Inter, sans-serif; font-weight: 700; font-size: clamp(36px, 4.6vw, 64px); line-height: 1; text-transform: uppercase">Конвейер</h2>
+<p style="margin: 16px 0 0; max-width: 60ch; color: #4a4a4a">Четыре потока, у каждого свой запуск. Время Дананга. Жёлтые блоки — ваши, остальное делают агенты.</p>
+
+<div style="margin-top: 40px; display: flex; flex-direction: column; border: 1.5px solid #c9ccd2; border-radius: 16px; overflow: hidden">
+
+<div style="display: flex; flex-wrap: wrap">
+<div style="flex: 1 1 200px; max-width: 100%; padding: 24px; background: #eceef2; border-bottom: 1.5px solid #c9ccd2">
+<div style="font-size: 13px; font-weight: 700; color: {{accent}}">КАЖДЫЙ ДЕНЬ</div>
+<div style="font-family: Oswald, Inter, sans-serif; font-weight: 600; font-size: 20px; line-height: 1.2; text-transform: uppercase">Разведка</div>
+</div>
+<div style="flex: 999 1 640px; min-width: 0; padding: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; border-bottom: 1.5px solid #c9ccd2">
+<div style="width: 88px; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center"><svg aria-hidden="true" width="44" height="44" viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#ffffff" stroke="#111111" stroke-width="2"></circle><path d="M22 12v10l7 4" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round"></path></svg><span style="font-size: 13px; line-height: 1.3">07:07</span></div>
+<svg aria-hidden="true" width="36" height="12" viewBox="0 0 36 12"><line x1="0" y1="6" x2="32" y2="6" stroke="#111111" stroke-width="1.5"></line><path d="M27 2 L34 6 L27 10 Z" fill="#111111"></path></svg>
+<div style="width: 220px; min-height: 104px; box-sizing: border-box; padding: 14px 16px; border: 2px solid #111111; border-radius: 12px; background: #ffffff"><div style="font-size: 12px; font-weight: 700; color: {{accent}}">РЕСЕРЧЕР</div><div style="font-weight: 600; font-size: 16px; line-height: 1.3">Кто выстрелил</div><div style="font-size: 13px; line-height: 1.45; color: #4a4a4a; margin-top: 4px">Ролики конкурентов с просмотрами в 3–10 раз выше обычных для канала</div></div>
+<svg aria-hidden="true" width="36" height="12" viewBox="0 0 36 12"><line x1="0" y1="6" x2="32" y2="6" stroke="#111111" stroke-width="1.5"></line><path d="M27 2 L34 6 L27 10 Z" fill="#111111"></path></svg>
+<div style="width: 220px; min-height: 104px; box-sizing: border-box; padding: 14px 16px; border: 2px solid #111111; border-radius: 12px; background: #ffffff"><div style="font-size: 12px; font-weight: 700; color: {{accent}}">РЕСЕРЧЕР</div><div style="font-weight: 600; font-size: 16px; line-height: 1.3">Разбор в банк идей</div><div style="font-size: 13px; line-height: 1.45; color: #4a4a4a; margin-top: 4px">Название и обложка, первые 30 секунд, формат, комментарии. Со ссылкой и датой</div></div>
+<svg aria-hidden="true" width="36" height="12" viewBox="0 0 36 12"><line x1="0" y1="6" x2="32" y2="6" stroke="#111111" stroke-width="1.5"></line><path d="M27 2 L34 6 L27 10 Z" fill="#111111"></path></svg>
+<div style="width: 220px; min-height: 104px; box-sizing: border-box; padding: 14px 16px; border: 2px solid #111111; border-radius: 12px; background: #ffffff"><div style="font-size: 12px; font-weight: 700; color: {{accent}}">ДИРЕКТОР · 20:07</div><div style="font-weight: 600; font-size: 16px; line-height: 1.3">Сводка</div><div style="font-size: 13px; line-height: 1.45; color: #4a4a4a; margin-top: 4px">Что готово, что ждёт вашего решения. Нет утреннего лога — тревога</div></div>
+</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap">
+<div style="flex: 1 1 200px; max-width: 100%; padding: 24px; background: #eceef2; border-bottom: 1.5px solid #c9ccd2">
+<div style="font-size: 13px; font-weight: 700; color: {{accent}}">КАЖДЫЙ ПОНЕДЕЛЬНИК</div>
+<div style="font-family: Oswald, Inter, sans-serif; font-weight: 600; font-size: 20px; line-height: 1.2; text-transform: uppercase">План и упаковка</div>
+</div>
+<div style="flex: 999 1 640px; min-width: 0; padding: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; border-bottom: 1.5px solid #c9ccd2">
+<div style="width: 220px; min-height: 104px; box-sizing: border-box; padding: 14px 16px; border: 2px solid #111111; border-radius: 12px; background: #ffffff"><div style="font-size: 12px; font-weight: 700; color: {{accent}}">СКАУТ · 08:07</div><div style="font-weight: 600; font-size: 16px; line-height: 1.3">Кандидаты в конкуренты</div><div style="font-size: 13px; line-height: 1.45; color: #4a4a4a; margin-top: 4px">Держим 10–12 каналов. Первый месяц каждую неделю, потом раз в месяц</div></div>
+<svg aria-hidden="true" width="36" height="12" viewBox="0 0 36 12"><line x1="0" y1="6" x2="32" y2="6" stroke="#111111" stroke-width="1.5"></line><path d="M27 2 L34 6 L27 10 Z" fill="#111111"></path></svg>
+<div style="width: 220px; min-height: 104px; box-sizing: border-box; padding: 14px 16px; border: 2px solid #111111; border-radius: 12px; background: #ffffff"><div style="font-size: 12px; font-weight: 700; color: {{accent}}">СТРАТЕГ · 09:07</div><div style="font-weight: 600; font-size: 16px; line-height: 1.3">План недели</div><div style="font-size: 13px; line-height: 1.45; color: #4a4a4a; margin-top: 4px">80% проверенный формат, 20% эксперимент</div></div>
+<svg aria-hidden="true" width="36" height="12" viewBox="0 0 36 12"><line x1="0" y1="6" x2="32" y2="6" stroke="#111111" stroke-width="1.5"></line><path d="M27 2 L34 6 L27 10 Z" fill="#111111"></path></svg>
+<div style="width: 220px; min-height: 104px; box-sizing: border-box; padding: 14px 16px; border: 2px solid #111111; border-radius: 12px; background: #ffffff"><div style="font-size: 12px; font-weight: 700; color: {{accent}}">УПАКОВЩИК</div><div style="font-weight: 600; font-size: 16px; line-height: 1.3">Концепт упаковки</div><div style="font-size: 13px; line-height: 1.45; color: #4a4a4a; margin-top: 4px">5–10 названий и 3 идеи обложки к каждой теме — ещё до съёмки</div></div>
+<svg aria-hidden="true" width="36" height="12" viewBox="0 0 36 12"><line x1="0" y1="6" x2="32" y2="6" stroke="#111111" stroke-width="1.5"></line><path d="M27 2 L34 6 L27 10 Z" fill="#111111"></path></svg>
+<div style="width: 150px; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center"><svg aria-hidden="true" width="56" height="56" viewBox="0 0 56 56"><path d="M28 2 L54 28 L28 54 L2 28 Z" fill="#fff3b0" stroke="#111111" stroke-width="2"></path><path d="M21 21 L35 35 M35 21 L21 35" stroke="#111111" stroke-width="2.5" stroke-linecap="round"></path></svg><span style="font-size: 13px; line-height: 1.3"><b>Вы: темы и упаковка</b><br>плюс да/нет по новым конкурентам</span></div>
+</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap">
+<div style="flex: 1 1 200px; max-width: 100%; padding: 24px; background: #eceef2; border-bottom: 1.5px solid #c9ccd2">
+<div style="font-size: 13px; font-weight: 700; color: {{accent}}">НА КАЖДЫЙ РОЛИК</div>
+<div style="font-family: Oswald, Inter, sans-serif; font-weight: 600; font-size: 20px; line-height: 1.2; text-transform: uppercase">Производство</div>
+<div style="margin-top: 6px; font-size: 13px; color: #4a4a4a">запуск: /завод тема</div>
+</div>
+<div style="flex: 999 1 640px; min-width: 0; padding: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; border-bottom: 1.5px solid #c9ccd2">
+<div style="width: 190px; min-height: 104px; box-sizing: border-box; padding: 14px 16px; border: 2px solid #111111; border-radius: 12px; background: #ffffff"><div style="font-size: 12px; font-weight: 700; color: {{accent}}">СЦЕНАРИСТ</div><div style="font-weight: 600; font-size: 16px; line-height: 1.3">Сценарий</div><div style="font-size: 13px; line-height: 1.45; color: #4a4a4a; margin-top: 4px">5 хуков, угол выпуска, план кадров</div></div>
+<svg aria-hidden="true" width="36" height="12" viewBox="0 0 36 12"><line x1="0" y1="6" x2="32" y2="6" stroke="#111111" stroke-width="1.5"></line><path d="M27 2 L34 6 L27 10 Z" fill="#111111"></path></svg>
+<div style="width: 190px; min-height: 104px; box-sizing: border-box; padding: 14px 16px; border: 2px solid #111111; border-radius: 12px; background: #ffffff"><div style="font-size: 12px; font-weight: 700; color: {{accent}}">РЕДАКТОР</div><div style="font-weight: 600; font-size: 16px; line-height: 1.3">Проверка</div><div style="font-size: 13px; line-height: 1.45; color: #4a4a4a; margin-top: 4px">Факты, повтор хуков, похожесть на прошлые</div></div>
+<svg aria-hidden="true" width="36" height="12" viewBox="0 0 36 12"><line x1="0" y1="6" x2="32" y2="6" stroke="#111111" stroke-width="1.5"></line><path d="M27 2 L34 6 L27 10 Z" fill="#111111"></path></svg>
+<div style="width: 190px; min-height: 104px; box-sizing: border-box; padding: 14px 16px; border: 2px solid #111111; border-radius: 12px; background: #fff3b0"><div style="font-size: 12px; font-weight: 700; color: #111111">ВЫ</div><div style="font-weight: 600; font-size: 16px; line-height: 1.3">«Да» и съёмка</div><div style="font-size: 13px; line-height: 1.45; color: #3d3d3d; margin-top: 4px">Проверяете угол и хук, снимаете на телефон</div></div>
+<svg aria-hidden="true" width="36" height="12" viewBox="0 0 36 12"><line x1="0" y1="6" x2="32" y2="6" stroke="#111111" stroke-width="1.5"></line><path d="M27 2 L34 6 L27 10 Z" fill="#111111"></path></svg>
+<div style="width: 190px; min-height: 104px; box-sizing: border-box; padding: 14px 16px; border: 2px solid #111111; border-radius: 12px; background: #ffffff"><div style="font-size: 12px; font-weight: 700; color: {{accent}}">МОНТАЖЁР</div><div style="font-weight: 600; font-size: 16px; line-height: 1.3">Монтаж</div><div style="font-size: 13px; line-height: 1.45; color: #4a4a4a; margin-top: 4px">Паузы, субтитры, 2–3 вертикалки</div></div>
+<svg aria-hidden="true" width="36" height="12" viewBox="0 0 36 12"><line x1="0" y1="6" x2="32" y2="6" stroke="#111111" stroke-width="1.5"></line><path d="M27 2 L34 6 L27 10 Z" fill="#111111"></path></svg>
+<div style="width: 190px; min-height: 104px; box-sizing: border-box; padding: 14px 16px; border: 2px solid #111111; border-radius: 12px; background: #ffffff"><div style="font-size: 12px; font-weight: 700; color: {{accent}}">УПАКОВЩИК + КОПИРАЙТЕР</div><div style="font-weight: 600; font-size: 16px; line-height: 1.3">Финал упаковки</div><div style="font-size: 13px; line-height: 1.45; color: #4a4a4a; margin-top: 4px">3–5 названий и обложек, описание, подписи</div></div>
+<svg aria-hidden="true" width="36" height="12" viewBox="0 0 36 12"><line x1="0" y1="6" x2="32" y2="6" stroke="#111111" stroke-width="1.5"></line><path d="M27 2 L34 6 L27 10 Z" fill="#111111"></path></svg>
+<div style="width: 190px; min-height: 104px; box-sizing: border-box; padding: 14px 16px; border: 2px solid #111111; border-radius: 12px; background: #ffffff"><div style="font-size: 12px; font-weight: 700; color: {{accent}}">РЕДАКТОР</div><div style="font-weight: 600; font-size: 16px; line-height: 1.3">Последняя проверка</div><div style="font-size: 13px; line-height: 1.45; color: #4a4a4a; margin-top: 4px">Обещание обложки выполнено в первые 30 секунд</div></div>
+<svg aria-hidden="true" width="36" height="12" viewBox="0 0 36 12"><line x1="0" y1="6" x2="32" y2="6" stroke="#111111" stroke-width="1.5"></line><path d="M27 2 L34 6 L27 10 Z" fill="#111111"></path></svg>
+<div style="width: 150px; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center"><svg aria-hidden="true" width="56" height="56" viewBox="0 0 56 56"><path d="M28 2 L54 28 L28 54 L2 28 Z" fill="#fff3b0" stroke="#111111" stroke-width="2"></path><path d="M21 21 L35 35 M35 21 L21 35" stroke="#111111" stroke-width="2.5" stroke-linecap="round"></path></svg><span style="font-size: 13px; line-height: 1.3"><b>Вы: обложка и 30 секунд просмотра</b><br>правки → монтажёру</span></div>
+<svg aria-hidden="true" width="36" height="12" viewBox="0 0 36 12"><line x1="0" y1="6" x2="32" y2="6" stroke="#111111" stroke-width="1.5"></line><path d="M27 2 L34 6 L27 10 Z" fill="#111111"></path></svg>
+<div style="width: 96px; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center"><svg aria-hidden="true" width="44" height="44" viewBox="0 0 44 44"><circle cx="22" cy="22" r="19" fill="{{accent}}" stroke="#111111" stroke-width="4"></circle></svg><span style="font-size: 13px; line-height: 1.3"><b>Публикация</b></span></div>
+</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap">
+<div style="flex: 1 1 200px; max-width: 100%; padding: 24px; background: #eceef2">
+<div style="font-size: 13px; font-weight: 700; color: {{accent}}">ЧЕРЕЗ 3 И 7 ДНЕЙ · ВС</div>
+<div style="font-family: Oswald, Inter, sans-serif; font-weight: 600; font-size: 20px; line-height: 1.2; text-transform: uppercase">Обратная связь</div>
+</div>
+<div style="flex: 999 1 640px; min-width: 0; padding: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+<div style="width: 220px; min-height: 104px; box-sizing: border-box; padding: 14px 16px; border: 2px solid #111111; border-radius: 12px; background: #ffffff"><div style="font-size: 12px; font-weight: 700; color: {{accent}}">АНАЛИТИК</div><div style="font-weight: 600; font-size: 16px; line-height: 1.3">Статистика ролика</div><div style="font-size: 13px; line-height: 1.45; color: #4a4a4a; margin-top: 4px">CTR, удержание первых 30 секунд. 3 дня, потому что данные YouTube запаздывают</div></div>
+<svg aria-hidden="true" width="36" height="12" viewBox="0 0 36 12"><line x1="0" y1="6" x2="32" y2="6" stroke="#111111" stroke-width="1.5"></line><path d="M27 2 L34 6 L27 10 Z" fill="#111111"></path></svg>
+<div style="width: 220px; min-height: 104px; box-sizing: border-box; padding: 14px 16px; border: 2px dashed #111111; border-radius: 12px; background: #ffffff"><div style="font-size: 12px; font-weight: 700; color: {{accent}}">↺ ВС 18:07 · СТРАТЕГУ</div><div style="font-weight: 600; font-size: 16px; line-height: 1.3">3 вывода недели</div><div style="font-size: 13px; line-height: 1.45; color: #4a4a4a; margin-top: 4px">В журнал завода. Серьёзные выводы — после 10 роликов</div></div>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<section id="roles" style="background: #f7f7f8; padding: clamp(56px, 8vw, 112px) 0">
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 32px)">
+<h2 style="margin: 0; font-family: Oswald, Inter, sans-serif; font-weight: 700; font-size: clamp(36px, 4.6vw, 64px); line-height: 1; text-transform: uppercase">Зоны ответственности</h2>
+<p style="margin: 16px 0 0; max-width: 60ch; color: #4a4a4a">Каждый агент берёт из базы одно и кладёт в базу другое. Чужую работу не делает.</p>
+<div style="margin-top: 40px; overflow-x: auto; border-radius: 16px; background: #ffffff; border: 1.5px solid #dcdee3">
+<table style="width: 100%; min-width: 920px; border-collapse: collapse; font-size: 14px; line-height: 1.45">
+<thead>
+<tr style="background: #111111; color: #ffffff; text-align: left">
+<th style="padding: 14px 16px; font-weight: 600">Агент</th>
+<th style="padding: 14px 16px; font-weight: 600">Когда</th>
+<th style="padding: 14px 16px; font-weight: 600">Берёт</th>
+<th style="padding: 14px 16px; font-weight: 600">Отдаёт</th>
+<th style="padding: 14px 16px; font-weight: 600">Не делает</th>
+</tr>
+</thead>
+<tbody>
+<tr style="border-top: 1px solid #e4e6ea"><td style="padding: 14px 16px; font-weight: 700">Директор</td><td style="padding: 14px 16px">20:07 и команда /завод</td><td style="padding: 14px 16px">статусы роликов, логи</td><td style="padding: 14px 16px">сводку, очередь агентов</td><td style="padding: 14px 16px; color: #555555">не пишет контент, не утверждает за вас</td></tr>
+<tr style="border-top: 1px solid #e4e6ea"><td style="padding: 14px 16px; font-weight: 700">Скаут</td><td style="padding: 14px 16px">пн 08:07, потом раз в месяц</td><td style="padding: 14px 16px">ключевые слова ниши</td><td style="padding: 14px 16px">кандидатов в competitors.csv</td><td style="padding: 14px 16px; color: #555555">не добавляет в наблюдение без вашего «да»</td></tr>
+<tr style="border-top: 1px solid #e4e6ea"><td style="padding: 14px 16px; font-weight: 700">Ресерчер</td><td style="padding: 14px 16px">каждый день 07:07</td><td style="padding: 14px 16px">10–12 каналов в наблюдении</td><td style="padding: 14px 16px">разборы выбросов 3–10× в ideas.csv</td><td style="padding: 14px 16px; color: #555555">не качает чужие субтитры, не хранит чужие цифры дольше 30 дней</td></tr>
+<tr style="border-top: 1px solid #e4e6ea"><td style="padding: 14px 16px; font-weight: 700">Стратег</td><td style="padding: 14px 16px">пн 09:07</td><td style="padding: 14px 16px">ideas.csv, журнал, статистику</td><td style="padding: 14px 16px">plan.md: 80% проверенное, 20% эксперимент</td><td style="padding: 14px 16px; color: #555555">не пишет сценарии</td></tr>
+<tr style="border-top: 1px solid #e4e6ea"><td style="padding: 14px 16px; font-weight: 700">Упаковщик</td><td style="padding: 14px 16px">с темой и после монтажа</td><td style="padding: 14px 16px">тему, потом ролик</td><td style="padding: 14px 16px">package.md: названия, брифы обложек, описание</td><td style="padding: 14px 16px; color: #555555">не меняет смысл; обложку с лицом делаете вы</td></tr>
+<tr style="border-top: 1px solid #e4e6ea"><td style="padding: 14px 16px; font-weight: 700">Сценарист</td><td style="padding: 14px 16px">после «да» на тему</td><td style="padding: 14px 16px">тему, книгу, вашу фактуру</td><td style="padding: 14px 16px">scenario.md: 5 хуков, угол, кадры</td><td style="padding: 14px 16px; color: #555555">не выдумывает истории и факты</td></tr>
+<tr style="border-top: 1px solid #e4e6ea; background: #f3f6ff"><td style="padding: 14px 16px; font-weight: 700">Редактор <span style="font-size: 12px; color: {{accent}}">новый</span></td><td style="padding: 14px 16px">после сценария и перед финалом</td><td style="padding: 14px 16px">сценарий, пакет, память хуков</td><td style="padding: 14px 16px">review.md: вердикт и замечания</td><td style="padding: 14px 16px; color: #555555">не переписывает, один раунд</td></tr>
+<tr style="border-top: 1px solid #e4e6ea"><td style="padding: 14px 16px; font-weight: 700">Монтажёр</td><td style="padding: 14px 16px">появился исходник</td><td style="padding: 14px 16px">видео из Google Drive</td><td style="padding: 14px 16px">монтаж и вертикалки в Drive, ссылки в links.md</td><td style="padding: 14px 16px; color: #555555">не режет без вашего выбора, без водяных знаков</td></tr>
+<tr style="border-top: 1px solid #e4e6ea"><td style="padding: 14px 16px; font-weight: 700">Копирайтер</td><td style="padding: 14px 16px">после упаковки</td><td style="padding: 14px 16px">voice.md и ролик</td><td style="padding: 14px 16px">описание, таймкоды, подписи для Shorts и Reels</td><td style="padding: 14px 16px; color: #555555">не пишет без профиля голоса</td></tr>
+<tr style="border-top: 1px solid #e4e6ea"><td style="padding: 14px 16px; font-weight: 700">Аналитик</td><td style="padding: 14px 16px">+3 и +7 дней, вс 18:07</td><td style="padding: 14px 16px">статистику вашего канала</td><td style="padding: 14px 16px">stats.md, 3 вывода в журнал</td><td style="padding: 14px 16px; color: #555555">не судит до 10 роликов</td></tr>
+<tr style="border-top: 1px solid #e4e6ea"><td style="padding: 14px 16px; font-weight: 700">Автоматизатор</td><td style="padding: 14px 16px">при настройке</td><td style="padding: 14px 16px">это расписание</td><td style="padding: 14px 16px">задачи по времени, логи, напоминания о токенах</td><td style="padding: 14px 16px; color: #555555">не меняет промпты агентов без вас</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section id="base" style="padding: clamp(56px, 8vw, 112px) 0">
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 32px); display: flex; flex-wrap: wrap; gap: clamp(32px, 6vw, 80px); align-items: flex-start">
+<div style="flex: 1 1 340px; min-width: 0">
+<h2 style="margin: 0; font-family: Oswald, Inter, sans-serif; font-weight: 700; font-size: clamp(36px, 4.6vw, 64px); line-height: 1; text-transform: uppercase">База</h2>
+<p style="margin: 16px 0 0; max-width: 46ch; color: #4a4a4a">Приватный репозиторий на GitHub: тексты и таблицы. Облачные задачи Claude берут его при каждом запуске, история изменений служит журналом, смотреть можно с телефона. Видео лежит в Google Drive, в базе только ссылки.</p>
+<p style="margin: 16px 0 0; max-width: 46ch; color: #4a4a4a">У каждого ролика есть status.md: идея → сценарий → снято → смонтировано → упаковано → утверждено → вышло. Агент сначала ставит «в работе», чтобы не взять ролик дважды.</p>
+</div>
+<div style="flex: 1 1 460px; min-width: 0; padding: 28px; border-radius: 16px; background: #111111; color: #e5e7eb; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 14px; line-height: 1.8; overflow-x: auto; white-space: pre">content-factory/
+├─ .claude/skills/    <span style="color: #9ca3af">все агенты</span>
+├─ 00_ниша.md         <span style="color: #9ca3af">о чём канал, для кого</span>
+├─ voice.md           <span style="color: #9ca3af">ваш голос</span>
+├─ competitors.csv    <span style="color: #9ca3af">кандидат | наблюдаем | исключён</span>
+├─ ideas.csv          <span style="color: #9ca3af">банк идей со ссылками</span>
+├─ plan.md            <span style="color: #9ca3af">план недели</span>
+├─ memory/
+│  ├─ used-hooks.md   <span style="color: #9ca3af">последние 20 хуков</span>
+│  └─ journal.md      <span style="color: #9ca3af">что сработало</span>
+├─ data/snapshots/    <span style="color: #9ca3af">чужие цифры, живут 30 дней</span>
+├─ videos/2026-12-04-тема/
+│  ├─ status.md  scenario.md  review.md
+│  ├─ package.md  posts.md  stats.md
+│  └─ links.md        <span style="color: #ffe066">видео в Google Drive</span>
+└─ log/               <span style="color: #9ca3af">отчёт каждого запуска</span></div>
+</div>
+</section>
+
+<section id="week" style="background: #f7f7f8; padding: clamp(56px, 8vw, 112px) 0">
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 32px)">
+<h2 style="margin: 0; font-family: Oswald, Inter, sans-serif; font-weight: 700; font-size: clamp(36px, 4.6vw, 64px); line-height: 1; text-transform: uppercase">Неделя завода</h2>
+<p style="margin: 16px 0 0; max-width: 60ch; color: #4a4a4a">Каждый день в 07:07 разведка, в 20:07 сводка. Между ними вот это:</p>
+<div style="margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px">
+<div style="background: #ffffff; border-radius: 14px; padding: 18px"><div style="font-family: Oswald, Inter, sans-serif; font-weight: 700; font-size: 22px; text-transform: uppercase">Пн</div><div style="margin-top: 8px; font-size: 14px; line-height: 1.5">Скаут, стратег, концепт упаковки<br><span style="background: #fff3b0; padding: 0 4px">вы: темы и названия</span></div></div>
+<div style="background: #ffffff; border-radius: 14px; padding: 18px"><div style="font-family: Oswald, Inter, sans-serif; font-weight: 700; font-size: 22px; text-transform: uppercase">Вт</div><div style="margin-top: 8px; font-size: 14px; line-height: 1.5">Сценарий и проверка редактора<br><span style="background: #fff3b0; padding: 0 4px">вы: «да» по сценарию</span></div></div>
+<div style="background: #ffffff; border-radius: 14px; padding: 18px"><div style="font-family: Oswald, Inter, sans-serif; font-weight: 700; font-size: 22px; text-transform: uppercase">Ср</div><div style="margin-top: 8px; font-size: 14px; line-height: 1.5"><span style="background: #fff3b0; padding: 0 4px">вы: съёмка</span><br>длинный ролик и вертикалки</div></div>
+<div style="background: #ffffff; border-radius: 14px; padding: 18px"><div style="font-family: Oswald, Inter, sans-serif; font-weight: 700; font-size: 22px; text-transform: uppercase">Чт</div><div style="margin-top: 8px; font-size: 14px; line-height: 1.5">Монтаж, финал упаковки, тексты, проверка</div></div>
+<div style="background: #ffffff; border-radius: 14px; padding: 18px"><div style="font-family: Oswald, Inter, sans-serif; font-weight: 700; font-size: 22px; text-transform: uppercase">Пт</div><div style="margin-top: 8px; font-size: 14px; line-height: 1.5"><span style="background: #fff3b0; padding: 0 4px">вы: обложка и 30 секунд</span><br>выход длинного ролика</div></div>
+<div style="background: #ffffff; border-radius: 14px; padding: 18px"><div style="font-family: Oswald, Inter, sans-serif; font-weight: 700; font-size: 22px; text-transform: uppercase">Сб</div><div style="margin-top: 8px; font-size: 14px; line-height: 1.5">2–3 вертикалки: Shorts и Reels</div></div>
+<div style="background: #ffffff; border-radius: 14px; padding: 18px"><div style="font-family: Oswald, Inter, sans-serif; font-weight: 700; font-size: 22px; text-transform: uppercase">Вс</div><div style="margin-top: 8px; font-size: 14px; line-height: 1.5">Аналитик: 3 вывода недели<br>в журнал к понедельнику</div></div>
+</div>
+</div>
+</section>
+
+<section style="padding: clamp(56px, 8vw, 112px) 0">
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 32px)">
+<h2 style="margin: 0; font-family: Oswald, Inter, sans-serif; font-weight: 700; font-size: clamp(36px, 4.6vw, 64px); line-height: 1; text-transform: uppercase">Что работает само, а что нет</h2>
+<div style="margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px">
+<div style="padding: 24px; border-radius: 16px; border: 2px solid #111111"><div style="font-weight: 700; font-size: 18px">Расписание — само</div><p style="margin: 10px 0 0; font-size: 15px; color: #4a4a4a">Облачные задачи Claude работают без включённого компьютера. «Успешно» не значит «сделано», поэтому вечерняя сводка проверяет лог утра.</p></div>
+<div style="padding: 24px; border-radius: 16px; border: 2px solid #111111"><div style="font-weight: 700; font-size: 18px">YouTube — почти сам</div><p style="margin: 10px 0 0; font-size: 15px; color: #4a4a4a">Новые ролики и просмотры конкурентов берутся через официальный API почти бесплатно. Субтитры чужих роликов — нет: YouTube блокирует облачные серверы. Их берём вручную для 2–3 роликов в неделю.</p></div>
+<div style="padding: 24px; border-radius: 16px; border: 2px dashed #8a8f98"><div style="font-weight: 700; font-size: 18px">Instagram — позже</div><p style="margin: 10px 0 0; font-size: 15px; color: #4a4a4a">Официальный доступ к чужим профессиональным аккаунтам есть, но нужен свой Creator-аккаунт и приложение Meta. На старте ссылки кидаете вы. Свой аккаунт роботом не трогаем.</p></div>
+<div style="padding: 24px; border-radius: 16px; background: #fff3b0"><div style="font-weight: 700; font-size: 18px">Вы — всегда</div><p style="margin: 10px 0 0; font-size: 15px; color: #3d3d3d">Съёмка и пять решений. Полностью автоматические каналы в открытых экспериментах набирали десятки подписчиков, не тысячи.</p></div>
+</div>
+<div style="margin-top: 24px; padding: 20px 24px; border-radius: 14px; background: #f1f2f4; font-size: 15px; color: #3d3d3d; max-width: 820px"><b>Проверить до запуска:</b> монетизацию AdSense по стране проживания и платёжным данным; читать вслух книги в общественном достоянии или короткие отрывки с комментарием, чтобы не ловить заявки правообладателей.</div>
+</div>
+</section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#2F5BFF","options":["#2F5BFF","#C2410C","#0B7A53","#7C3AED"]},"$preview":{"width":1440,"height":7000}}'>
+class Component extends DCLogic {
+renderVals() {
+return { accent: this.props.accent ?? '#2F5BFF' };
+}
+}
+</script>
+</body>
+</html>
