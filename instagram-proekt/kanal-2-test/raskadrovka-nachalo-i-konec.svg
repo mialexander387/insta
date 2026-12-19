@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1560 1560" width="1560" height="1560" font-family="Inter, Arial, Helvetica, sans-serif">
+<defs><marker id="ah" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#e4572e"/></marker></defs>
+<rect width="1560" height="1560" fill="#faf8f4"/>
+<text x="60" y="62" font-size="34" font-weight="800" fill="#1d1d1f">Раскадровка: начало и конец каждого ролика</text>
+<text x="60" y="98" font-size="19" fill="#555">Канал 2 · «Правда в том, что… → Всем здоровья» · кадры 1, 2, 4, 5, 6 одинаковые во всех роликах, меняется только кадр 3</text>
+<text x="60" y="136" font-size="20" font-weight="700" fill="#e4572e">НАЧАЛО</text><text x="60" y="866" font-size="20" font-weight="700" fill="#e4572e">КОНЕЦ</text>
+<text x="840" y="136" font-size="20" font-weight="700" fill="#888">СЕРЕДИНА (меняется)</text>
+<clipPath id="c1"><rect x="60" y="150" width="300" height="533" rx="18"/></clipPath>
+<g clip-path="url(#c1)"><rect x="60" y="150" width="300" height="533" fill="#dbe7f3"/><rect x="60" y="533.76" width="300" height="149.24" fill="#c4cdb8"/><rect x="300.0" y="309.9" width="7" height="223.85999999999999" fill="#9aa5b1"/><circle cx="303.0" cy="299.24" r="11" fill="#9aa5b1"/><rect x="76" y="416.5" width="70" height="117.26" fill="#b9c6d6"/>
+<line x1="294.0" y1="508.2000000000001" x2="312.6" y2="576.4000000000001" stroke="#2b2d42" stroke-width="12.4" stroke-linecap="round"/><line x1="294.0" y1="508.2000000000001" x2="272.92" y2="572.6800000000001" stroke="#2b2d42" stroke-width="12.4" stroke-linecap="round"/><line x1="271.68" y1="463.5600000000001" x2="331.2" y2="516.2600000000001" stroke="#3d5a80" stroke-width="11.16" stroke-linecap="round"/><line x1="316.32" y1="463.5600000000001" x2="258.04" y2="513.1600000000001" stroke="#3d5a80" stroke-width="11.16" stroke-linecap="round"/><rect x="266.72" y="452.4000000000001" width="54.56" height="73.16" rx="16.12" fill="#3d5a80"/><circle cx="294.0" cy="432.3740000000001" r="21.08" fill="#f1c7a1"/><path d="M272.92 429.89400000000006 A21.08 21.08 0 0 1 315.08 429.89400000000006 L312.972 422.8880000000001 L275.028 422.8880000000001 Z" fill="#2b2d42"/><circle cx="282.84000000000003" cy="433.6140000000001" r="2.232" fill="#1d1d1f"/><circle cx="296.48" cy="433.6140000000001" r="2.232" fill="#1d1d1f"/><line x1="284.70000000000005" y1="442.9140000000001" x2="294.62" y2="442.9140000000001" stroke="#1d1d1f" stroke-width="1.8599999999999999" stroke-linecap="round"/>
+<line x1="234.0" y1="469.8" x2="168.0" y2="469.8" stroke="#e4572e" stroke-width="5" stroke-linecap="round" marker-end="url(#ah)"/>
+</g>
+<rect x="60" y="150" width="300" height="533" rx="18" fill="none" stroke="#1d1d1f" stroke-width="3"/>
+<circle cx="86" cy="176" r="17" fill="#1d1d1f"/><text x="86" y="183" text-anchor="middle" font-size="19" font-weight="700" fill="#fff">1</text>
+<rect x="268" y="162" width="80" height="28" rx="14" fill="#ffffffcc"/><text x="308" y="182" text-anchor="middle" font-size="16" font-weight="600" fill="#1d1d1f">0,0 с</text>
+<text x="60" y="715" font-size="16" fill="#1d1d1f"><tspan font-weight="700">Кадр:</tspan> пустая улица, телефон низко.</text>
+<text x="60" y="740" font-size="16" fill="#1d1d1f"><tspan font-weight="700">Действие:</tspan> входишь сбоку, на ходу.</text>
+<text x="60" y="765" font-size="16" fill="#1d1d1f"><tspan font-weight="700">Звук:</tspan> шаги, музыки нет.</text>
+<text x="60" y="790" font-size="16" fill="#1d1d1f"><tspan font-weight="700">Голос:</tspan> пока молчишь.</text>
+<clipPath id="c2"><rect x="450" y="150" width="300" height="533" rx="18"/></clipPath>
+<g clip-path="url(#c2)"><rect x="450" y="150" width="300" height="533" fill="#dbe7f3"/><rect x="450" y="533.76" width="300" height="149.24" fill="#c4cdb8"/><rect x="690.0" y="309.9" width="7" height="223.85999999999999" fill="#9aa5b1"/><circle cx="693.0" cy="299.24" r="11" fill="#9aa5b1"/><rect x="466" y="416.5" width="70" height="117.26" fill="#b9c6d6"/>
+<line x1="580.12" y1="612.0799999999999" x2="577.28" y2="768.28" stroke="#2b2d42" stroke-width="28.4" stroke-linecap="round"/><line x1="619.88" y1="612.0799999999999" x2="622.72" y2="768.28" stroke="#2b2d42" stroke-width="28.4" stroke-linecap="round"/><line x1="543.2" y1="509.84" x2="534.6800000000001" y2="644.74" stroke="#3d5a80" stroke-width="25.56" stroke-linecap="round"/><line x1="656.8" y1="509.84" x2="665.3199999999999" y2="644.74" stroke="#3d5a80" stroke-width="25.56" stroke-linecap="round"/><rect x="537.52" y="484.28" width="124.96" height="167.56" rx="36.92" fill="#3d5a80"/><circle cx="600.0" cy="438.414" r="48.28" fill="#f1c7a1"/><path d="M551.72 432.734 A48.28 48.28 0 0 1 648.28 432.734 L643.452 416.688 L556.548 416.688 Z" fill="#2b2d42"/><circle cx="584.38" cy="441.25399999999996" r="5.112" fill="#1d1d1f"/><circle cx="615.62" cy="441.25399999999996" r="5.112" fill="#1d1d1f"/><ellipse cx="600.0" cy="462.554" rx="9.94" ry="7.1" fill="#1d1d1f"/><rect x="614.2" y="521.1999999999999" width="9.94" height="18.46" rx="4.26" fill="#1d1d1f"/>
+<text x="600.0" y="341.88" text-anchor="middle" font-size="34" font-weight="800" fill="#fff" stroke="#1d1d1f" stroke-width="6" paint-order="stroke" stroke-linejoin="round">ПРОБЛЕМА</text>
+</g>
+<rect x="450" y="150" width="300" height="533" rx="18" fill="none" stroke="#1d1d1f" stroke-width="3"/>
+<circle cx="476" cy="176" r="17" fill="#1d1d1f"/><text x="476" y="183" text-anchor="middle" font-size="19" font-weight="700" fill="#fff">2</text>
+<rect x="658" y="162" width="80" height="28" rx="14" fill="#ffffffcc"/><text x="698" y="182" text-anchor="middle" font-size="16" font-weight="600" fill="#1d1d1f">0,5 с</text>
+<text x="450" y="715" font-size="16" fill="#1d1d1f"><tspan font-weight="700">Кадр:</tspan> встал вплотную, по пояс.</text>
+<text x="450" y="740" font-size="16" fill="#1d1d1f"><tspan font-weight="700">Взгляд:</tspan> прямо в камеру.</text>
+<text x="450" y="765" font-size="16" fill="#1d1d1f"><tspan font-weight="700">Голос:</tspan> «Правда в том, что…», слитно.</text>
+<text x="450" y="790" font-size="16" fill="#1d1d1f"><tspan font-weight="700">Субтитр:</tspan> ключевое слово ролика.</text>
+<clipPath id="c3"><rect x="840" y="150" width="300" height="533" rx="18"/></clipPath>
+<g clip-path="url(#c3)"><rect x="840" y="150" width="300" height="533" fill="#dbe7f3"/><rect x="840" y="533.76" width="300" height="149.24" fill="#c4cdb8"/><rect x="1080.0" y="309.9" width="7" height="223.85999999999999" fill="#9aa5b1"/><circle cx="1083.0" cy="299.24" r="11" fill="#9aa5b1"/><rect x="856" y="416.5" width="70" height="117.26" fill="#b9c6d6"/>
+<line x1="958.12" y1="612.0799999999999" x2="955.28" y2="768.28" stroke="#2b2d42" stroke-width="28.4" stroke-linecap="round"/><line x1="997.88" y1="612.0799999999999" x2="1000.72" y2="768.28" stroke="#2b2d42" stroke-width="28.4" stroke-linecap="round"/><line x1="921.2" y1="509.84" x2="907.0" y2="644.74" stroke="#3d5a80" stroke-width="25.56" stroke-linecap="round"/><line x1="1034.8" y1="509.84" x2="1108.6399999999999" y2="566.64" stroke="#3d5a80" stroke-width="25.56" stroke-linecap="round"/><circle cx="1108.6399999999999" cy="566.64" r="15.62" fill="#f1c7a1"/><rect x="915.52" y="484.28" width="124.96" height="167.56" rx="36.92" fill="#3d5a80"/><circle cx="978.0" cy="438.414" r="48.28" fill="#f1c7a1"/><path d="M929.72 432.734 A48.28 48.28 0 0 1 1026.28 432.734 L1021.452 416.688 L934.548 416.688 Z" fill="#2b2d42"/><circle cx="962.38" cy="441.25399999999996" r="5.112" fill="#1d1d1f"/><circle cx="993.62" cy="441.25399999999996" r="5.112" fill="#1d1d1f"/><ellipse cx="978.0" cy="462.554" rx="9.94" ry="7.1" fill="#1d1d1f"/><rect x="992.2" y="521.1999999999999" width="9.94" height="18.46" rx="4.26" fill="#1d1d1f"/>
+<text x="990.0" y="341.88" text-anchor="middle" font-size="34" font-weight="800" fill="#fff" stroke="#1d1d1f" stroke-width="6" paint-order="stroke" stroke-linejoin="round">ОСТАЛИСЬ</text>
+</g>
+<rect x="840" y="150" width="300" height="533" rx="18" fill="none" stroke="#1d1d1f" stroke-width="3"/>
+<circle cx="866" cy="176" r="17" fill="#1d1d1f"/><text x="866" y="183" text-anchor="middle" font-size="19" font-weight="700" fill="#fff">3</text>
+<rect x="1048" y="162" width="80" height="28" rx="14" fill="#ffffffcc"/><text x="1088" y="182" text-anchor="middle" font-size="16" font-weight="600" fill="#1d1d1f">1–40 с</text>
+<text x="840" y="715" font-size="16" fill="#1d1d1f"><tspan font-weight="700">Кадр:</tspan> тот же, без склеек.</text>
+<text x="840" y="740" font-size="16" fill="#1d1d1f"><tspan font-weight="700">Голос:</tspan> мысль ролика, без пауз.</text>
+<text x="840" y="765" font-size="16" fill="#1d1d1f"><tspan font-weight="700">Субтитры:</tspan> по слову, по центру.</text>
+<text x="840" y="790" font-size="16" fill="#1d1d1f"><tspan font-weight="700">Длина:</tspan> 10–45 секунд.</text>
+<clipPath id="c4"><rect x="60" y="880" width="300" height="533" rx="18"/></clipPath>
+<g clip-path="url(#c4)"><rect x="60" y="880" width="300" height="533" fill="#dbe7f3"/><rect x="60" y="1263.76" width="300" height="149.24" fill="#c4cdb8"/><rect x="300.0" y="1039.9" width="7" height="223.85999999999999" fill="#9aa5b1"/><circle cx="303.0" cy="1029.24" r="11" fill="#9aa5b1"/><rect x="76" y="1146.5" width="70" height="117.26" fill="#b9c6d6"/>
+<line x1="190.12" y1="1342.08" x2="187.28" y2="1498.28" stroke="#2b2d42" stroke-width="28.4" stroke-linecap="round"/><line x1="229.88" y1="1342.08" x2="232.72" y2="1498.28" stroke="#2b2d42" stroke-width="28.4" stroke-linecap="round"/><line x1="153.2" y1="1239.84" x2="139.0" y2="1374.74" stroke="#3d5a80" stroke-width="25.56" stroke-linecap="round"/><line x1="266.8" y1="1239.84" x2="315.08" y2="1339.24" stroke="#3d5a80" stroke-width="25.56" stroke-linecap="round"/><circle cx="315.08" cy="1339.24" r="15.62" fill="#f1c7a1"/><rect x="147.52" y="1214.28" width="124.96" height="167.56" rx="36.92" fill="#3d5a80"/><circle cx="210.0" cy="1168.414" r="48.28" fill="#f1c7a1"/><path d="M161.72 1162.734 A48.28 48.28 0 0 1 258.28 1162.734 L253.452 1146.6879999999999 L166.548 1146.6879999999999 Z" fill="#2b2d42"/><circle cx="194.38" cy="1171.254" r="5.112" fill="#1d1d1f"/><circle cx="225.62" cy="1171.254" r="5.112" fill="#1d1d1f"/><ellipse cx="210.0" cy="1192.554" rx="9.94" ry="7.1" fill="#1d1d1f"/><rect x="224.2" y="1251.2" width="9.94" height="18.46" rx="4.26" fill="#1d1d1f"/>
+<rect x="86" y="1327.72" width="248" height="50" rx="10" fill="#1d1d1f"/><text x="210.0" y="1360.72" text-anchor="middle" font-size="20" font-weight="700" fill="#fff">ДЕЛО БЫЛО НЕ ВО МНЕ</text>
+</g>
+<rect x="60" y="880" width="300" height="533" rx="18" fill="none" stroke="#1d1d1f" stroke-width="3"/>
+<circle cx="86" cy="906" r="17" fill="#1d1d1f"/><text x="86" y="913" text-anchor="middle" font-size="19" font-weight="700" fill="#fff">4</text>
+<rect x="268" y="892" width="80" height="28" rx="14" fill="#ffffffcc"/><text x="308" y="912" text-anchor="middle" font-size="16" font-weight="600" fill="#1d1d1f">вывод</text>
+<text x="60" y="1445" font-size="16" fill="#1d1d1f"><tspan font-weight="700">Голос:</tspan> вывод в 2–4 слова.</text>
+<text x="60" y="1470" font-size="16" fill="#1d1d1f"><tspan font-weight="700">Экран:</tspan> те же слова плашкой.</text>
+<text x="60" y="1495" font-size="16" fill="#1d1d1f"><tspan font-weight="700">Жест:</tspan> рука вниз, как точка.</text>
+<text x="60" y="1520" font-size="16" fill="#1d1d1f"><tspan font-weight="700"></tspan> Плашка висит до конца.</text>
+<clipPath id="c5"><rect x="450" y="880" width="300" height="533" rx="18"/></clipPath>
+<g clip-path="url(#c5)"><rect x="450" y="880" width="300" height="533" fill="#dbe7f3"/><rect x="450" y="1263.76" width="300" height="149.24" fill="#c4cdb8"/><rect x="690.0" y="1039.9" width="7" height="223.85999999999999" fill="#9aa5b1"/><circle cx="693.0" cy="1029.24" r="11" fill="#9aa5b1"/><rect x="466" y="1146.5" width="70" height="117.26" fill="#b9c6d6"/>
+<line x1="580.12" y1="1342.08" x2="577.28" y2="1498.28" stroke="#2b2d42" stroke-width="28.4" stroke-linecap="round"/><line x1="619.88" y1="1342.08" x2="622.72" y2="1498.28" stroke="#2b2d42" stroke-width="28.4" stroke-linecap="round"/><line x1="543.2" y1="1239.84" x2="534.6800000000001" y2="1374.74" stroke="#3d5a80" stroke-width="25.56" stroke-linecap="round"/><line x1="656.8" y1="1239.84" x2="665.3199999999999" y2="1374.74" stroke="#3d5a80" stroke-width="25.56" stroke-linecap="round"/><rect x="537.52" y="1214.28" width="124.96" height="167.56" rx="36.92" fill="#3d5a80"/><circle cx="600.0" cy="1168.414" r="48.28" fill="#f1c7a1"/><path d="M551.72 1162.734 A48.28 48.28 0 0 1 648.28 1162.734 L643.452 1146.6879999999999 L556.548 1146.6879999999999 Z" fill="#2b2d42"/><circle cx="584.38" cy="1171.254" r="5.112" fill="#1d1d1f"/><circle cx="615.62" cy="1171.254" r="5.112" fill="#1d1d1f"/><line x1="588.64" y1="1192.554" x2="611.36" y2="1192.554" stroke="#1d1d1f" stroke-width="4.26" stroke-linecap="round"/><rect x="614.2" y="1251.2" width="9.94" height="18.46" rx="4.26" fill="#1d1d1f"/>
+<text x="600.0" y="1071.88" text-anchor="middle" font-size="30" font-weight="800" fill="#fff" stroke="#1d1d1f" stroke-width="6" paint-order="stroke" stroke-linejoin="round">ВСЕМ ЗДОРОВЬЯ</text>
+<rect x="476" y="1327.72" width="248" height="50" rx="10" fill="#1d1d1f"/><text x="600.0" y="1360.72" text-anchor="middle" font-size="20" font-weight="700" fill="#fff">ДЕЛО БЫЛО НЕ ВО МНЕ</text>
+</g>
+<rect x="450" y="880" width="300" height="533" rx="18" fill="none" stroke="#1d1d1f" stroke-width="3"/>
+<circle cx="476" cy="906" r="17" fill="#1d1d1f"/><text x="476" y="913" text-anchor="middle" font-size="19" font-weight="700" fill="#fff">5</text>
+<rect x="658" y="892" width="80" height="28" rx="14" fill="#ffffffcc"/><text x="698" y="912" text-anchor="middle" font-size="16" font-weight="600" fill="#1d1d1f">+0,5 с</text>
+<text x="450" y="1445" font-size="16" fill="#1d1d1f"><tspan font-weight="700">Пауза:</tspan> полсекунды тишины.</text>
+<text x="450" y="1470" font-size="16" fill="#1d1d1f"><tspan font-weight="700">Голос:</tspan> «Всем здоровья.», ровно.</text>
+<text x="450" y="1495" font-size="16" fill="#1d1d1f"><tspan font-weight="700">Жест:</tspan> короткий кивок, без улыбки.</text>
+<text x="450" y="1520" font-size="16" fill="#1d1d1f"><tspan font-weight="700"></tspan> Одинаково в каждом ролике.</text>
+<clipPath id="c6"><rect x="840" y="880" width="300" height="533" rx="18"/></clipPath>
+<g clip-path="url(#c6)"><rect x="840" y="880" width="300" height="533" fill="#dbe7f3"/><rect x="840" y="1263.76" width="300" height="149.24" fill="#c4cdb8"/><rect x="1080.0" y="1039.9" width="7" height="223.85999999999999" fill="#9aa5b1"/><circle cx="1083.0" cy="1029.24" r="11" fill="#9aa5b1"/><rect x="856" y="1146.5" width="70" height="117.26" fill="#b9c6d6"/>
+<line x1="942.0" y1="1238.2" x2="960.6" y2="1306.4" stroke="#2b2d42" stroke-width="12.4" stroke-linecap="round"/><line x1="942.0" y1="1238.2" x2="920.92" y2="1302.68" stroke="#2b2d42" stroke-width="12.4" stroke-linecap="round"/><line x1="919.68" y1="1193.5600000000002" x2="979.2" y2="1246.2600000000002" stroke="#3d5a80" stroke-width="11.16" stroke-linecap="round"/><line x1="964.32" y1="1193.5600000000002" x2="906.04" y2="1243.16" stroke="#3d5a80" stroke-width="11.16" stroke-linecap="round"/><rect x="914.72" y="1182.4" width="54.56" height="73.16" rx="16.12" fill="#3d5a80"/><circle cx="942.0" cy="1162.374" r="21.08" fill="#f1c7a1"/><path d="M920.92 1159.894 A21.08 21.08 0 0 1 963.08 1159.894 L960.972 1152.888 L923.028 1152.888 Z" fill="#2b2d42"/>
+<line x1="900.0" y1="1199.8" x2="855.0" y2="1199.8" stroke="#e4572e" stroke-width="5" stroke-linecap="round" marker-end="url(#ah)"/>
+<rect x="866" y="1327.72" width="248" height="50" rx="10" fill="#1d1d1f"/><text x="990.0" y="1360.72" text-anchor="middle" font-size="20" font-weight="700" fill="#fff">ДЕЛО БЫЛО НЕ ВО МНЕ</text>
+</g>
+<rect x="840" y="880" width="300" height="533" rx="18" fill="none" stroke="#1d1d1f" stroke-width="3"/>
+<circle cx="866" cy="906" r="17" fill="#1d1d1f"/><text x="866" y="913" text-anchor="middle" font-size="19" font-weight="700" fill="#fff">6</text>
+<rect x="1048" y="892" width="80" height="28" rx="14" fill="#ffffffcc"/><text x="1088" y="912" text-anchor="middle" font-size="16" font-weight="600" fill="#1d1d1f">+1 с</text>
+<text x="840" y="1445" font-size="16" fill="#1d1d1f"><tspan font-weight="700">Действие:</tspan> уходишь в ту же сторону.</text>
+<text x="840" y="1470" font-size="16" fill="#1d1d1f"><tspan font-weight="700">Звук:</tspan> шаги, резкий обрыв.</text>
+<text x="840" y="1495" font-size="16" fill="#1d1d1f"><tspan font-weight="700">Экран:</tspan> пустая улица и плашка.</text>
+<text x="840" y="1520" font-size="16" fill="#1d1d1f"><tspan font-weight="700"></tspan> Повтор начнётся с шагов.</text>
+<rect x="1200" y="150" width="320" height="1263" rx="18" fill="#fff" stroke="#ddd" stroke-width="2"/>
+<text x="1220" y="192" font-size="19" font-weight="800" fill="#1d1d1f">Одинаково всегда</text>
+<text x="1220" y="222" font-size="17" font-weight="400" fill="#333">1. Вход в кадр сбоку, шаги.</text>
+<text x="1220" y="248" font-size="17" font-weight="400" fill="#333">2. Остановка у камеры.</text>
+<text x="1220" y="274" font-size="17" font-weight="400" fill="#333">3. «Правда в том, что…»</text>
+<text x="1220" y="300" font-size="17" font-weight="400" fill="#333">4. Вывод голосом и плашкой.</text>
+<text x="1220" y="326" font-size="17" font-weight="400" fill="#333">5. Пауза, «Всем здоровья».</text>
+<text x="1220" y="352" font-size="17" font-weight="400" fill="#333">6. Уход в ту же сторону.</text>
+<text x="1220" y="378" font-size="17" font-weight="400" fill="#333"></text>
+<text x="1220" y="404" font-size="19" font-weight="800" fill="#1d1d1f">Меняется</text>
+<text x="1220" y="434" font-size="17" font-weight="400" fill="#333">Текст, куртка, место.</text>
+<text x="1220" y="460" font-size="17" font-weight="400" fill="#333">Ключевое слово в кадре 2.</text>
+<text x="1220" y="486" font-size="17" font-weight="400" fill="#333"></text>
+<text x="1220" y="512" font-size="19" font-weight="800" fill="#1d1d1f">Съёмка</text>
+<text x="1220" y="542" font-size="17" font-weight="400" fill="#333">Телефон стоит на уровне</text>
+<text x="1220" y="568" font-size="17" font-weight="400" fill="#333">пояса, вертикально.</text>
+<text x="1220" y="594" font-size="17" font-weight="400" fill="#333">Один дубль, без склеек.</text>
+<text x="1220" y="620" font-size="17" font-weight="400" fill="#333">Петличка на куртке.</text>
+<text x="1220" y="646" font-size="17" font-weight="400" fill="#333">Идёшь всегда справа налево.</text>
+<text x="1220" y="672" font-size="17" font-weight="400" fill="#333"></text>
+<text x="1220" y="698" font-size="19" font-weight="800" fill="#1d1d1f">Звук</text>
+<text x="1220" y="728" font-size="17" font-weight="400" fill="#333">Шаги — подпись канала.</text>
+<text x="1220" y="754" font-size="17" font-weight="400" fill="#333">Голос на одной громкости.</text>
+<text x="1220" y="780" font-size="17" font-weight="400" fill="#333">−14 LUFS, без музыки.</text>
+<text x="1220" y="806" font-size="17" font-weight="400" fill="#333"></text>
+<text x="1220" y="832" font-size="19" font-weight="800" fill="#1d1d1f">Зачем так</text>
+<text x="1220" y="862" font-size="17" font-weight="400" fill="#333">Jacob узнают по двери</text>
+<text x="1220" y="888" font-size="17" font-weight="400" fill="#333">машины, Jimmy — по ферме</text>
+<text x="1220" y="914" font-size="17" font-weight="400" fill="#333">и «Have a good day».</text>
+<text x="1220" y="940" font-size="17" font-weight="400" fill="#333">Твой ритуал: пришёл,</text>
+<text x="1220" y="966" font-size="17" font-weight="400" fill="#333">сказал правду, ушёл.</text>
+<text x="1220" y="992" font-size="17" font-weight="400" fill="#333"></text>
+<text x="1220" y="1018" font-size="19" font-weight="800" fill="#1d1d1f">Не утверждено</text>
+<text x="1220" y="1048" font-size="17" font-weight="400" fill="#333">Ритуал — моё предложение.</text>
+<text x="1220" y="1074" font-size="17" font-weight="400" fill="#333">Место и одежда условные.</text>
+</svg>
