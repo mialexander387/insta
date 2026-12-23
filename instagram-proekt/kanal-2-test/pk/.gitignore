@@ -1,0 +1,4 @@
+.smotritel.lock
+.smotritel.log
+.smotritel-agenty.json
+__pycache__/
