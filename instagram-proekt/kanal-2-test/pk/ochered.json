@@ -5,10 +5,10 @@
   "komanda": "proverka",
   "rolik": "",
   "args": [],
-  "status": "ждёт",
+  "status": "готово",
   "zachem": "первый запуск смотрителя: что есть на ПК для монтажа (видеокарта, ffmpeg, библиотеки, Claude Code, исходники)",
-  "itog": "",
-  "vremya": ""
+  "itog": "отчёт: instagram-proekt/kanal-2-test/pk/proverka.md",
+  "vremya": "24.12 18:07"
  },
  {
   "id": "rolik-2312-svezhiy",
