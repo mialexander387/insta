@@ -9,6 +9,7 @@
 Команды очереди (белый список):
   proverka  проверить ПК: видеокарта, ffmpeg, библиотеки, Claude Code, папка исходников -> pk/proverka.md
   rolik     конвейер ролика: монтажёр, редактор, упаковщик, запись статуса (скилл kanal2)
+  kadr      достать чистые (без надписей) кадры для обложек: args вида 9@40.23, через Claude Code
   oblozhka  подобрать новые обложки с нейтральным лицом для роликов из args (номера), через Claude Code
   oblozhki  скопировать готовые обложки из gotovo в kanal-2-test/oblozhki (без Claude, без расчётов)
 
@@ -223,6 +224,40 @@ def prompt_oblozhka(nomera):
     )
 
 
+def prompt_kadr(pary):
+    gotovo = media_root() / "gotovo"
+    spisok = "; ".join(f"ролик №{n} — около {t} с от начала готового файла" for n, t in pary)
+    return (
+        "Ты запущен смотрителем канала 2 на ПК Саши с GeForce RTX 5070 Ti, без человека рядом: вопрос в чате "
+        "никто не увидит. Прочитай CLAUDE.md (раздел «Анализ видео — только на GeForce»), "
+        "instagram-proekt/kanal-2-test/stil-kadra.md и отчёты о монтаже этих роликов в "
+        "instagram-proekt/kanal-2-test/log/. "
+        f"Саша сам выбрал кадры для обложек и прислал скриншоты из телефона: {spisok}. "
+        "Скриншоты лежат в instagram-proekt/kanal-2-test/oblozhki/orientiry/NN.jpg (NN — номер ролика): "
+        "открой каждый и смотри на позу, поворот головы и выражение лица. Время на скриншоте записано как "
+        "СС,ЦЦ, и вторая часть может быть сотыми секунды или номером кадра, поэтому точный кадр ищи по "
+        "сходству со скриншотом в пределах секунды от указанного времени. "
+        f"Готовые ролики лежат в {gotovo} (для ролика 3 последняя версия v4). Если в ролике с этим номером "
+        "около указанного времени похожего кадра нет — проверь другие готовые ролики с той же одеждой и местом "
+        "и возьми кадр оттуда, а в ИТОГ напиши, из какого он ролика. "
+        "Задача: получить этот же кадр ЧИСТЫМ — без заголовка, без субтитров и без плашек, но с тем же "
+        "кадрированием 1080x1920 и тем же цветом (kino.cube), что в готовом ролике. Для этого возьми исходник "
+        "и параметры монтажа из рабочей папки ролика (они названы в отчёте), пересчитай время готового файла "
+        "во время исходника и сделай один кадр той же цепочкой, что при монтаже, только без шага с надписями. "
+        "Сверь результат с тем же кадром готового ролика: поза и цвет должны совпасть. Надписи на кадр НЕ "
+        "накладывай: их сделает облачный чат. "
+        "Правило GeForce выполняй буквально: декодирование, цвет и сохранение — теми же способами на "
+        "видеокарте, какими делались ролики и обложки (см. отчёты, включая log/2026-12-26-oblozhki-neitralnye.md). "
+        "Нового этапа на процессоре не добавляй: если без него никак — не делай и напиши об этом в ИТОГ. "
+        f"Результат: PNG в {gotovo} с именами NN-kadr-chistyi.png и копии JPEG высокого качества (до 1,5 МБ "
+        "каждая, 1080x1920) в instagram-proekt/kanal-2-test/oblozhki/ с именами NN-kadr-chistyi.jpg. "
+        "Исходники, готовые ролики и прежние обложки не трогай и не пересобирай. Ничего не публикуй. Видео в "
+        "репозиторий не клади. git commit и git push не делай. "
+        "Последней строкой ответа напиши «ИТОГ:» и в 2–4 предложениях: какие кадры сделаны, точное время "
+        "каждого в готовом файле и в исходнике, что не получилось."
+    )
+
+
 def agent_limit_ok():
     try:
         cnt = json.loads(AGENTS_FILE.read_text(encoding="utf-8"))
@@ -268,6 +303,18 @@ def ochered():
         elif kom == "oblozhki":
             log(f"поручение {z.get('id')}: обложки в репозиторий")
             z.update(status="готово", itog=oblozhki(z.get("args") or []), vremya=stamp())
+        elif kom == "kadr":
+            pary = [re.fullmatch(r"(\d{1,2})@(\d{1,3}\.\d{1,2})", str(x)) for x in (z.get("args") or [])]
+            if not (1 <= len(pary) <= 6 and all(pary)):
+                z.update(status="отклонено", itog="args: от 1 до 6 строк вида 9@40.23 (ролик@секунды)", vremya=stamp())
+            else:
+                pary = [m.groups() for m in pary]
+                log(f"поручение {z.get('id')}: чистые кадры для обложек, {pary}")
+                ok, out = zapustit_rolik("чистые кадры " + ", ".join(n for n, _ in pary), "-", prompt_kadr(pary))
+                if ok is None:
+                    log(out)
+                    return False
+                z.update(status="готово" if ok else "ошибка", itog=out, vremya=stamp())
         elif kom == "oblozhka":
             nomera = [str(x) for x in (z.get("args") or [])]
             if not (1 <= len(nomera) <= 6 and all(re.fullmatch(r"\d{1,2}", n) for n in nomera)):
@@ -291,7 +338,7 @@ def ochered():
                     return False
                 z.update(status="готово" if ok else "ошибка", itog=out, vremya=stamp())
         else:
-            z.update(status="отклонено", itog="команда вне белого списка (есть: proverka, rolik, oblozhki, oblozhka)", vremya=stamp())
+            z.update(status="отклонено", itog="команда вне белого списка (есть: proverka, rolik, oblozhki, oblozhka, kadr)", vremya=stamp())
         log(f"поручение {z.get('id')}: {z['status']}")
         if not SUHO["on"]:
             OCHERED.write_text(json.dumps(q, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
