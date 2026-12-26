@@ -9,6 +9,7 @@
 Команды очереди (белый список):
   proverka  проверить ПК: видеокарта, ffmpeg, библиотеки, Claude Code, папка исходников -> pk/proverka.md
   rolik     конвейер ролика: монтажёр, редактор, упаковщик, запись статуса (скилл kanal2)
+  oblozhki  скопировать готовые обложки из gotovo в kanal-2-test/oblozhki (без Claude, без расчётов)
 
 Запуск: smotritel.cmd (окно) или avtozapusk.cmd (сам при входе в Windows).
   python smotritel.py --raz        один проход и выход
@@ -231,6 +232,9 @@ def ochered():
             log(f"поручение {z.get('id')}: проверка ПК")
             proverka()
             z.update(status="готово", itog="отчёт: instagram-proekt/kanal-2-test/pk/proverka.md", vremya=stamp())
+        elif kom == "oblozhki":
+            log(f"поручение {z.get('id')}: обложки в репозиторий")
+            z.update(status="готово", itog=oblozhki(), vremya=stamp())
         elif kom == "rolik":
             r = razobrat(z)
             if isinstance(r, str):
@@ -243,13 +247,35 @@ def ochered():
                     return False
                 z.update(status="готово" if ok else "ошибка", itog=out, vremya=stamp())
         else:
-            z.update(status="отклонено", itog="команда вне белого списка (есть: proverka, rolik)", vremya=stamp())
+            z.update(status="отклонено", itog="команда вне белого списка (есть: proverka, rolik, oblozhki)", vremya=stamp())
         log(f"поручение {z.get('id')}: {z['status']}")
         if not SUHO["on"]:
             OCHERED.write_text(json.dumps(q, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         push(f"Смотритель канала 2: поручение {z.get('id')} — {z['status']}")
         return True
     return False
+
+
+# ---------- обложки: маленькие картинки из gotovo в репозиторий ----------
+def oblozhki():
+    """Копирует готовые обложки (gotovo\\*oblozhka*.png/.jpg) в kanal-2-test/oblozhki, чтобы облако
+    могло прислать их Саше. Только копирование файлов: видео не трогает, ничего не считает."""
+    src, dst = media_root() / "gotovo", BASE / "oblozhki"
+    if not src.is_dir():
+        return f"нет папки {src}"
+    vzyato, propusk = [], []
+    for p in sorted(src.iterdir()):
+        if not (p.is_file() and "oblozhka" in p.name.lower() and p.suffix.lower() in (".png", ".jpg", ".jpeg")):
+            continue
+        if p.stat().st_size > 5 * 1024 * 1024:
+            propusk.append(p.name)
+            continue
+        if not SUHO["on"]:
+            dst.mkdir(exist_ok=True)
+            shutil.copy2(p, dst / p.name)
+        vzyato.append(p.name)
+    return ("обложки в instagram-proekt/kanal-2-test/oblozhki: " + (", ".join(vzyato) or "ни одной")
+            + (("; пропущены (больше 5 МБ): " + ", ".join(propusk)) if propusk else ""))
 
 
 # ---------- проверка ПК ----------
