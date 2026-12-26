@@ -234,7 +234,7 @@ def ochered():
             z.update(status="готово", itog="отчёт: instagram-proekt/kanal-2-test/pk/proverka.md", vremya=stamp())
         elif kom == "oblozhki":
             log(f"поручение {z.get('id')}: обложки в репозиторий")
-            z.update(status="готово", itog=oblozhki(), vremya=stamp())
+            z.update(status="готово", itog=oblozhki(z.get("args") or []), vremya=stamp())
         elif kom == "rolik":
             r = razobrat(z)
             if isinstance(r, str):
@@ -257,7 +257,7 @@ def ochered():
 
 
 # ---------- обложки: маленькие картинки из gotovo в репозиторий ----------
-def oblozhki():
+def oblozhki(imena=()):
     """Копирует готовые обложки (gotovo\\*oblozhka*.png/.jpg) в kanal-2-test/oblozhki, чтобы облако
     могло прислать их Саше. Только копирование файлов: видео не трогает, ничего не считает."""
     src, dst = media_root() / "gotovo", BASE / "oblozhki"
@@ -267,7 +267,9 @@ def oblozhki():
     for p in sorted(src.iterdir()):
         if not (p.is_file() and "oblozhka" in p.name.lower() and p.suffix.lower() in (".png", ".jpg", ".jpeg")):
             continue
-        if p.stat().st_size > 5 * 1024 * 1024:
+        if imena and p.name not in imena:
+            continue
+        if p.stat().st_size > (12 if imena else 5) * 1024 * 1024:
             propusk.append(p.name)
             continue
         if not SUHO["on"]:
@@ -275,7 +277,7 @@ def oblozhki():
             shutil.copy2(p, dst / p.name)
         vzyato.append(p.name)
     return ("обложки в instagram-proekt/kanal-2-test/oblozhki: " + (", ".join(vzyato) or "ни одной")
-            + (("; пропущены (больше 5 МБ): " + ", ".join(propusk)) if propusk else ""))
+            + (("; пропущены (слишком большие): " + ", ".join(propusk)) if propusk else ""))
 
 
 # ---------- проверка ПК ----------
