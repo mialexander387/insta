@@ -9,6 +9,7 @@
 Команды очереди (белый список):
   proverka  проверить ПК: видеокарта, ffmpeg, библиотеки, Claude Code, папка исходников -> pk/proverka.md
   rolik     конвейер ролика: монтажёр, редактор, упаковщик, запись статуса (скилл kanal2)
+  oblozhka  подобрать новые обложки с нейтральным лицом для роликов из args (номера), через Claude Code
   oblozhki  скопировать готовые обложки из gotovo в kanal-2-test/oblozhki (без Claude, без расчётов)
 
 Запуск: smotritel.cmd (окно) или avtozapusk.cmd (сам при входе в Windows).
@@ -190,6 +191,38 @@ def prompt_rolik(cel, cpu):
     )
 
 
+def prompt_oblozhka(nomera):
+    spisok = ", ".join("№" + n for n in nomera)
+    gotovo = media_root() / "gotovo"
+    return (
+        "Ты запущен смотрителем канала 2 на ПК Саши с GeForce RTX 5070 Ti, без человека рядом: вопрос в чате "
+        "никто не увидит. Прочитай CLAUDE.md (раздел «Анализ видео — только на GeForce»), "
+        "instagram-proekt/kanal-2-test/stil-kadra.md и прошлые отчёты в instagram-proekt/kanal-2-test/log/ "
+        "(как делались обложки). "
+        f"Задача: подобрать новые обложки для готовых роликов {spisok}. Саше не нравятся нынешние: на них у него "
+        "открыт рот или гримаса. Нужен кадр с НЕЙТРАЛЬНЫМ лицом: рот закрыт, глаза открыты, взгляд в камеру, "
+        "без прищура, без моргания, без смазанного движения. "
+        f"Ориентир — файл {gotovo / '05-oblozhka.png'}: открой его и смотри на выражение лица. "
+        f"Готовые ролики лежат в {gotovo} (NN-название.mp4; для ролика 3 бери последнюю версию v4). "
+        "Для каждого ролика: достань кадры из готового файла с шагом 0,1–0,2 с, просмотри их сам как картинки и "
+        "выбери 2–3 лучших. Сначала ищи там, где на экране стоит заголовок. Если среди кадров с заголовком "
+        "нейтрального лица нет — возьми кадр с нейтральным лицом из другого места ролика и наложи заголовок "
+        "тем же стилем и тем же способом, каким делались прежние обложки. "
+        "Правило GeForce выполняй буквально. Используй только те способы и те разрешения на процессор, которыми "
+        "уже делались обложки этих роликов (см. отчёты). Нового этапа на процессоре не добавляй: если без него "
+        "никак — не делай и напиши об этом в ИТОГ. "
+        f"Результат: полноразмерные PNG в {gotovo} с именами NN-oblozhka-n1.png, NN-oblozhka-n2.png, "
+        "NN-oblozhka-n3.png (прежние обложки не трогай) и уменьшенные копии JPEG до 600 КБ каждая в "
+        "instagram-proekt/kanal-2-test/oblozhki/ с теми же именами и расширением .jpg (тем же способом, каким "
+        "сделан 03-oblozhka.jpg). "
+        "В instagram-proekt/kanal-2-test/podpisi.md допиши раздел «Новые обложки (нейтральное лицо)»: для "
+        "каждого файла — время кадра и одна строка, что с лицом. Исходники и готовые ролики не трогай и не "
+        "пересобирай. Ничего не публикуй. Видео в репозиторий не клади. git commit и git push не делай. "
+        "Последней строкой ответа напиши «ИТОГ:» и в 2–4 предложениях: сколько обложек сделано по каждому "
+        "ролику, какая лучшая, что не получилось."
+    )
+
+
 def agent_limit_ok():
     try:
         cnt = json.loads(AGENTS_FILE.read_text(encoding="utf-8"))
@@ -198,7 +231,7 @@ def agent_limit_ok():
     return cnt.get(f"{now():%Y-%m-%d}", 0) < AGENT_LIMIT, cnt
 
 
-def zapustit_rolik(cel, cpu):
+def zapustit_rolik(cel, cpu, prompt=None):
     cmd0 = os.environ.get("KANAL2_CLAUDE", "claude")
     if not shutil.which(cmd0):
         return False, "Claude Code (claude) на ПК не найден: установить и войти (claude, затем /login)"
@@ -207,7 +240,7 @@ def zapustit_rolik(cel, cpu):
         return None, f"лимит вызовов Claude на сегодня ({AGENT_LIMIT}) исчерпан, поручение остаётся в очереди"
     if SUHO["on"]:
         return True, f"(сухой прогон) запустил бы Claude: {cel}, режим процессора {cpu}"
-    ok, out = run([cmd0, "-p", prompt_rolik(cel, cpu), "--allowedTools", ALLOWED_TOOLS,
+    ok, out = run([cmd0, "-p", prompt or prompt_rolik(cel, cpu), "--allowedTools", ALLOWED_TOOLS,
                    "--permission-mode", "acceptEdits"], timeout=AGENT_TIMEOUT)
     today = f"{now():%Y-%m-%d}"
     AGENTS_FILE.write_text(json.dumps({today: cnt.get(today, 0) + 1}), encoding="utf-8")
@@ -235,6 +268,17 @@ def ochered():
         elif kom == "oblozhki":
             log(f"поручение {z.get('id')}: обложки в репозиторий")
             z.update(status="готово", itog=oblozhki(z.get("args") or []), vremya=stamp())
+        elif kom == "oblozhka":
+            nomera = [str(x) for x in (z.get("args") or [])]
+            if not (1 <= len(nomera) <= 6 and all(re.fullmatch(r"\d{1,2}", n) for n in nomera)):
+                z.update(status="отклонено", itog="args: от 1 до 6 номеров роликов, только цифры", vremya=stamp())
+            else:
+                log(f"поручение {z.get('id')}: подбор обложек, ролики {', '.join(nomera)}")
+                ok, out = zapustit_rolik("подбор обложек " + ", ".join(nomera), "-", prompt_oblozhka(nomera))
+                if ok is None:
+                    log(out)
+                    return False
+                z.update(status="готово" if ok else "ошибка", itog=out, vremya=stamp())
         elif kom == "rolik":
             r = razobrat(z)
             if isinstance(r, str):
@@ -247,7 +291,7 @@ def ochered():
                     return False
                 z.update(status="готово" if ok else "ошибка", itog=out, vremya=stamp())
         else:
-            z.update(status="отклонено", itog="команда вне белого списка (есть: proverka, rolik, oblozhki)", vremya=stamp())
+            z.update(status="отклонено", itog="команда вне белого списка (есть: proverka, rolik, oblozhki, oblozhka)", vremya=stamp())
         log(f"поручение {z.get('id')}: {z['status']}")
         if not SUHO["on"]:
             OCHERED.write_text(json.dumps(q, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
