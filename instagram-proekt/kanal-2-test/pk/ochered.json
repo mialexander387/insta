@@ -133,6 +133,21 @@
   "vremya": "26.12 18:20"
  },
  {
+  "id": "oblozhki-2612-vse",
+  "kto": "облако",
+  "komanda": "oblozhki",
+  "rolik": "",
+  "args": [
+   "08-oblozhka.png",
+   "09-oblozhka.png",
+   "05-oblozhka.png"
+  ],
+  "status": "ждёт",
+  "zachem": "Саша просит обложки всех готовых роликов на телефон",
+  "itog": "",
+  "vremya": ""
+ },
+ {
   "id": "rolik-2412-n05",
   "kto": "локальный чат на ПК",
   "komanda": "rolik",
